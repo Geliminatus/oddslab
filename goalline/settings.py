@@ -30,6 +30,7 @@ INSTALLED_APPS = [
     'rg',
     'compliance',
     'notifications',
+    'tips',
 ]
 
 MIDDLEWARE = [
@@ -37,6 +38,7 @@ MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.locale.LocaleMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -82,6 +84,13 @@ TIME_ZONE = 'Africa/Dar_es_Salaam'
 USE_I18N = True
 USE_TZ = True
 
+from django.utils.translation import gettext_lazy as _
+LANGUAGES = [
+    ('en', _('English')),
+    ('sw', _('Swahili')),
+]
+LOCALE_PATHS = [BASE_DIR / 'locale']
+
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 STATIC_ROOT = BASE_DIR / 'staticfiles'
@@ -121,3 +130,4 @@ LIVE_BET_DELAY_SECONDS = 5
 MAX_ACCUMULATOR_LEGS = 20
 MAX_STAKE_SINGLE = 5_000_000
 MFA_MANDATORY_BALANCE_TZS = 500_000
+TIPS_PER_FREE_TIP = 3

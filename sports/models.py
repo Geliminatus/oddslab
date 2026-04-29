@@ -2,23 +2,82 @@ import uuid
 from django.conf import settings
 from django.db import models
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
 
-class Sport(models.Model):
+class Country(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    name = models.CharField(max_length=100)
-    slug = models.SlugField(unique=True)
-    is_active = models.BooleanField(default=True)
+    name = models.CharField(_('name'), max_length=100)
+    code = models.CharField(_('code'), max_length=3, unique=True)
+    flag_url = models.URLField(_('flag URL'), blank=True)
+    is_active = models.BooleanField(_('active'), default=True)
 
     class Meta:
-        db_table = 'sports'
+        db_table = 'countries'
+        verbose_name = _('country')
+        verbose_name_plural = _('countries')
+        ordering = ['name']
 
     def __str__(self):
         return self.name
 
 
+class Sport(models.Model):
+    SPORT_TYPES = [
+        ('football', _('Football')),
+        ('basketball', _('Basketball')),
+        ('tennis', _('Tennis')),
+        ('hockey', _('Hockey')),
+    ]
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    name = models.CharField(_('name'), max_length=100)
+    slug = models.SlugField(unique=True)
+    sport_type = models.CharField(max_length=20, choices=SPORT_TYPES, blank=True)
+    icon = models.CharField(max_length=50, blank=True)
+    is_active = models.BooleanField(_('active'), default=True)
+    priority = models.PositiveSmallIntegerField(default=50)
+
+    class Meta:
+        db_table = 'sports'
+        verbose_name = _('sport')
+        verbose_name_plural = _('sports')
+        ordering = ['priority', 'name']
+
+    def __str__(self):
+        return self.name
+
+
+class League(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    country = models.ForeignKey(
+        Country, on_delete=models.CASCADE, related_name='leagues', verbose_name=_('country')
+    )
+    sport = models.ForeignKey(
+        Sport, on_delete=models.CASCADE, related_name='leagues', verbose_name=_('sport')
+    )
+    name = models.CharField(_('name'), max_length=200)
+    slug = models.SlugField(unique=True)
+    logo_url = models.URLField(_('logo URL'), blank=True)
+    is_active = models.BooleanField(_('active'), default=True)
+    priority = models.PositiveSmallIntegerField(default=50)
+
+    class Meta:
+        db_table = 'leagues'
+        verbose_name = _('league')
+        verbose_name_plural = _('leagues')
+        ordering = ['priority', 'name']
+
+    def __str__(self):
+        return f'{self.country.name} — {self.name}'
+
+
 class Competition(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    league = models.ForeignKey(
+        League, on_delete=models.SET_NULL, null=True, blank=True,
+        related_name='competitions', verbose_name=_('league'),
+    )
     sport = models.ForeignKey(Sport, on_delete=models.CASCADE, related_name='competitions')
     name = models.CharField(max_length=200)
     slug = models.SlugField(unique=True)
@@ -30,6 +89,8 @@ class Competition(models.Model):
 
     class Meta:
         db_table = 'competitions'
+        verbose_name = _('competition')
+        verbose_name_plural = _('competitions')
         ordering = ['priority', 'name']
 
     def __str__(self):
@@ -56,8 +117,8 @@ class Team(models.Model):
 
 class Match(models.Model):
     STATUS_CHOICES = [
-        ('scheduled', 'Scheduled'), ('live', 'Live'), ('finished', 'Finished'),
-        ('postponed', 'Postponed'), ('cancelled', 'Cancelled'),
+        ('scheduled', _('Scheduled')), ('live', _('Live')), ('finished', _('Finished')),
+        ('postponed', _('Postponed')), ('cancelled', _('Cancelled')),
     ]
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
@@ -75,7 +136,10 @@ class Match(models.Model):
     class Meta:
         db_table = 'matches'
         ordering = ['kickoff_at']
-        indexes = [models.Index(fields=['kickoff_at', 'status']), models.Index(fields=['status'])]
+        indexes = [
+            models.Index(fields=['kickoff_at', 'status']),
+            models.Index(fields=['status']),
+        ]
 
     def __str__(self):
         return f'{self.home_team} vs {self.away_team}'
@@ -89,10 +153,19 @@ class Match(models.Model):
 
 class Market(models.Model):
     TYPE_CHOICES = [
+        # Football
         ('1x2', '1X2'), ('double_chance', 'Double Chance'), ('over_under', 'Over/Under'),
         ('btts', 'BTTS'), ('handicap', 'Handicap'), ('correct_score', 'Correct Score'),
         ('htft', 'HT/FT'), ('first_goalscorer', 'First Goalscorer'), ('corners', 'Corners'),
         ('cards', 'Cards'), ('player_props', 'Player Props'), ('bet_builder', 'Bet Builder'),
+        # Basketball
+        ('moneyline', 'Moneyline'), ('spread', 'Spread'), ('total_points', 'Total Points'),
+        ('quarter_winner', 'Quarter Winner'), ('half_winner', 'Half Winner'),
+        # Tennis
+        ('match_winner', 'Match Winner'), ('set_winner', 'Set Winner'),
+        ('total_sets', 'Total Sets'), ('game_handicap', 'Game Handicap'),
+        # Hockey
+        ('puck_line', 'Puck Line'), ('period_winner', 'Period Winner'),
     ]
     STATUS_CHOICES = [('open', 'Open'), ('suspended', 'Suspended'), ('closed', 'Closed')]
 
@@ -142,7 +215,7 @@ class OddsHistory(models.Model):
 
 
 class UserFavourite(models.Model):
-    TARGET_CHOICES = [('team', 'Team'), ('competition', 'Competition')]
+    TARGET_CHOICES = [('team', 'Team'), ('competition', 'Competition'), ('league', 'League')]
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='favourites')
     target_type = models.CharField(max_length=15, choices=TARGET_CHOICES)
     target_id = models.UUIDField()

@@ -1,0 +1,84 @@
+# English translations for OddsLab
+msgid ""
+msgstr ""
+"Project-Id-Version: OddsLab 1.0\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Football"
+msgstr "Football"
+
+msgid "Basketball"
+msgstr "Basketball"
+
+msgid "Tennis"
+msgstr "Tennis"
+
+msgid "Hockey"
+msgstr "Hockey"
+
+msgid "country"
+msgstr "country"
+
+msgid "countries"
+msgstr "countries"
+
+msgid "league"
+msgstr "league"
+
+msgid "leagues"
+msgstr "leagues"
+
+msgid "competition"
+msgstr "competition"
+
+msgid "competitions"
+msgstr "competitions"
+
+msgid "sport"
+msgstr "sport"
+
+msgid "sports"
+msgstr "sports"
+
+msgid "Free"
+msgstr "Free"
+
+msgid "Paid"
+msgstr "Paid"
+
+msgid "Pending"
+msgstr "Pending"
+
+msgid "Won"
+msgstr "Won"
+
+msgid "Lost"
+msgstr "Lost"
+
+msgid "Void"
+msgstr "Void"
+
+msgid "tip"
+msgstr "tip"
+
+msgid "tips"
+msgstr "tips"
+
+msgid "Scheduled"
+msgstr "Scheduled"
+
+msgid "Live"
+msgstr "Live"
+
+msgid "Finished"
+msgstr "Finished"
+
+msgid "English"
+msgstr "English"
+
+msgid "Swahili"
+msgstr "Swahili"

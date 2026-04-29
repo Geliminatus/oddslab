@@ -1,0 +1,147 @@
+# Swahili translations for OddsLab
+msgid ""
+msgstr ""
+"Project-Id-Version: OddsLab 1.0\n"
+"Language: sw\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Football"
+msgstr "Mpira wa Miguu"
+
+msgid "Basketball"
+msgstr "Mpira wa Kikapu"
+
+msgid "Tennis"
+msgstr "Tenisi"
+
+msgid "Hockey"
+msgstr "Hoki"
+
+msgid "country"
+msgstr "nchi"
+
+msgid "countries"
+msgstr "nchi"
+
+msgid "league"
+msgstr "ligi"
+
+msgid "leagues"
+msgstr "ligi"
+
+msgid "competition"
+msgstr "mashindano"
+
+msgid "competitions"
+msgstr "mashindano"
+
+msgid "sport"
+msgstr "mchezo"
+
+msgid "sports"
+msgstr "michezo"
+
+msgid "Free"
+msgstr "Bure"
+
+msgid "Paid"
+msgstr "Malipo"
+
+msgid "Pending"
+msgstr "Inasubiri"
+
+msgid "Won"
+msgstr "Imeshinda"
+
+msgid "Lost"
+msgstr "Imepoteza"
+
+msgid "Void"
+msgstr "Batili"
+
+msgid "tip"
+msgstr "kidokezo"
+
+msgid "tips"
+msgstr "vidokezo"
+
+msgid "Scheduled"
+msgstr "Imepangwa"
+
+msgid "Live"
+msgstr "Moja kwa Moja"
+
+msgid "Finished"
+msgstr "Imekwisha"
+
+msgid "English"
+msgstr "Kiingereza"
+
+msgid "Swahili"
+msgstr "Kiswahili"
+
+msgid "Match"
+msgstr "Mechi"
+
+msgid "Matches"
+msgstr "Mechi"
+
+msgid "Odds"
+msgstr "Uwezekano"
+
+msgid "Mixed Odds"
+msgstr "Uwezekano wa Mchanganyiko"
+
+msgid "My Tips"
+msgstr "Vidokezo Vyangu"
+
+msgid "Purchase"
+msgstr "Nunua"
+
+msgid "Balance"
+msgstr "Salio"
+
+msgid "Deposit"
+msgstr "Weka Pesa"
+
+msgid "Withdraw"
+msgstr "Toa Pesa"
+
+msgid "Wallet"
+msgstr "Mkoba"
+
+msgid "Login"
+msgstr "Ingia"
+
+msgid "Register"
+msgstr "Jisajili"
+
+msgid "Welcome"
+msgstr "Karibu"
+
+msgid "Today"
+msgstr "Leo"
+
+msgid "Tomorrow"
+msgstr "Kesho"
+
+msgid "Confidence"
+msgstr "Imani"
+
+msgid "Prediction"
+msgstr "Utabiri"
+
+msgid "Upcoming"
+msgstr "Zijazo"
+
+msgid "All Sports"
+msgstr "Michezo Yote"
+
+msgid "All Countries"
+msgstr "Nchi Zote"
+
+msgid "Home"
+msgstr "Nyumbani"

@@ -2,796 +2,989 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0"/>
 <title>OddsLab</title>
 <style>
-:root {
-  --bg: #0d0608;
-  --surface: #180b0e;
-  --surface2: #251216;
-  --border: #3d1e24;
-  --accent: #9b1a2f;
-  --accent2: #c0263d;
-  --danger: #ff4d4d;
-  --text: #f0e6e8;
-  --muted: #9e8b8d;
-  --live: #e84040;
-  --odds-up: #c0263d;
-  --odds-down: #ff4d4d;
+:root{
+  --bg:#0d0608;--s1:#180b0e;--s2:#251216;--s3:#2e1519;
+  --b:#3d1e24;--b2:#4f2830;
+  --red:#9b1a2f;--red2:#c0263d;--red3:#e84040;
+  --text:#f0e6e8;--muted:#9e8b8d;--muted2:#6e5c5e;
+  --green:#16a34a;--green2:#22c55e;--gold:#f59e0b;
+  --live:#e84040;
+  --nav-h:52px;--bot-h:58px;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;min-height:100vh}
+html,body{height:100%;overscroll-behavior:none}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,'Inter',system-ui,sans-serif;min-height:100vh;max-width:480px;margin:0 auto;position:relative}
 a{color:inherit;text-decoration:none}
-button{cursor:pointer;border:none;outline:none}
+button{cursor:pointer;border:none;outline:none;font-family:inherit}
 
-/* NAV */
-nav{display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:56px;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
-.logo{font-size:1.4rem;font-weight:800;color:var(--accent);letter-spacing:-0.5px}
-.nav-links{display:flex;gap:24px;font-size:.875rem}
-.nav-links span{color:var(--muted);cursor:pointer;transition:color .15s}
-.nav-links span:hover,.nav-links span.active{color:var(--text)}
-.nav-right{display:flex;align-items:center;gap:12px;font-size:.875rem}
-.balance-pill{background:var(--surface2);border:1px solid var(--border);padding:6px 12px;border-radius:20px;font-weight:600;color:var(--accent)}
-.btn{padding:7px 16px;border-radius:8px;font-size:.875rem;font-weight:600;transition:opacity .15s}
-.btn:hover{opacity:.85}
-.btn-primary{background:var(--accent);color:#fff}
-.btn-secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
-.btn-danger{background:var(--danger);color:#fff}
-.btn-sm{padding:4px 10px;font-size:.8rem}
+/* ── TOP NAV ── */
+.topnav{position:sticky;top:0;z-index:80;background:var(--red);height:var(--nav-h);display:flex;align-items:center;padding:0 12px;gap:8px}
+.topnav .logo{font-size:1.35rem;font-weight:900;color:#fff;letter-spacing:-.5px;flex:1}
+.topnav .logo span{font-size:.65rem;vertical-align:super;opacity:.8}
+.nav-icon-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:7px;padding:5px 10px;color:#fff;font-size:.78rem;font-weight:600;display:flex;align-items:center;gap:4px}
+.nav-icon-btn:hover{background:rgba(255,255,255,.25)}
+.balance-chip{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:4px 10px;font-size:.76rem;color:#fff;font-weight:700}
 
-/* LAYOUT */
-.layout{display:flex;min-height:calc(100vh - 56px)}
-.sidebar{width:220px;min-width:220px;background:var(--surface);border-right:1px solid var(--border);padding:16px 0;flex-shrink:0}
-.sidebar-item{padding:10px 20px;font-size:.875rem;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:10px;transition:all .15s;border-left:3px solid transparent}
-.sidebar-item:hover,.sidebar-item.active{color:var(--text);background:var(--surface2);border-left-color:var(--accent)}
-.sidebar-section{padding:8px 20px 4px;font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:8px}
-.main{flex:1;padding:20px;overflow-y:auto;max-width:calc(100vw - 220px - 340px)}
-.betslip-panel{width:340px;min-width:340px;background:var(--surface);border-left:1px solid var(--border);padding:16px;display:flex;flex-direction:column;gap:12px}
+/* ── SCROLLABLE STRIPS ── */
+.hscroll{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.hscroll::-webkit-scrollbar{display:none}
 
-/* CARDS */
-.card{background:var(--surface2);border:1px solid var(--border);border-radius:10px;overflow:hidden}
-.card-header{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
-.card-body{padding:16px}
+/* ── FEATURED CAROUSEL ── */
+.featured-strip{padding:10px 0 6px;background:var(--s1);border-bottom:1px solid var(--b)}
+.feat-card{flex-shrink:0;width:130px;margin-left:10px;border-radius:10px;overflow:hidden;background:var(--s2);border:1px solid var(--b);cursor:pointer;transition:border-color .15s}
+.feat-card:last-child{margin-right:10px}
+.feat-card:hover{border-color:var(--red2)}
+.feat-thumb{height:68px;position:relative;display:flex;align-items:center;justify-content:center;padding:8px;gap:6px}
+.feat-thumb::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(155,26,47,.4),rgba(13,6,8,.9))}
+.feat-team-icon{width:32px;height:32px;border-radius:50%;background:var(--s3);border:2px solid var(--b2);display:flex;align-items:center;justify-content:center;font-size:1rem;position:relative;z-index:1}
+.feat-vs{font-size:.6rem;color:var(--muted);position:relative;z-index:1;font-weight:700}
+.feat-info{padding:6px 8px}
+.feat-teams{font-size:.7rem;font-weight:700;line-height:1.3;margin-bottom:2px}
+.feat-meta{font-size:.62rem;color:var(--muted)}
+.feat-live{position:absolute;top:6px;left:6px;background:var(--live);color:#fff;font-size:.58rem;font-weight:800;padding:1px 5px;border-radius:3px;z-index:2;animation:pulse 1.5s infinite}
+.feat-odds-strip{display:flex;gap:3px;padding:0 8px 8px}
+.feat-odd{flex:1;background:rgba(22,163,74,.12);border:1px solid rgba(22,163,74,.3);border-radius:4px;padding:3px 2px;text-align:center;font-size:.64rem;font-weight:700;color:var(--green2)}
 
-/* MATCH ROW */
-.match-row{padding:12px 16px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .1s}
-.match-row:last-child{border-bottom:none}
-.match-row:hover{background:rgba(255,255,255,.03)}
-.match-meta{font-size:.75rem;color:var(--muted);margin-bottom:6px;display:flex;align-items:center;gap:8px}
-.live-badge{background:var(--live);color:#fff;font-size:.65rem;font-weight:700;padding:2px 6px;border-radius:4px;animation:pulse 1.5s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
-.match-teams{display:flex;align-items:center;gap:8px;font-weight:600;font-size:.95rem;margin-bottom:8px}
-.score{background:var(--surface);padding:2px 8px;border-radius:4px;font-size:.85rem;color:var(--accent);font-weight:700}
-.odds-row{display:flex;gap:6px}
-.odd-btn{flex:1;padding:8px 4px;background:var(--surface);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:.8rem;text-align:center;cursor:pointer;transition:all .15s}
-.odd-btn span{display:block;font-size:.65rem;color:var(--muted);margin-bottom:2px}
-.odd-btn strong{font-size:.9rem}
-.odd-btn:hover,.odd-btn.selected{background:var(--accent2);border-color:var(--accent2);color:#fff}
-.odd-btn.selected span{color:rgba(255,255,255,.7)}
-.odd-btn.suspended{opacity:.4;pointer-events:none}
+/* ── SPORT CATEGORY BAR ── */
+.sport-bar{background:var(--s1);border-bottom:1px solid var(--b);padding:2px 0}
+.sport-item{flex-shrink:0;padding:8px 14px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;min-width:64px;border-bottom:2px solid transparent;transition:all .15s}
+.sport-item:hover .sport-icon,.sport-item.active .sport-icon{filter:none}
+.sport-item.active{border-bottom-color:var(--red2)}
+.sport-icon{font-size:1.3rem;filter:grayscale(.5)opacity(.7)}
+.sport-label{font-size:.64rem;color:var(--muted);white-space:nowrap}
+.sport-item.active .sport-label{color:var(--red2);font-weight:700}
 
-/* BETSLIP */
-.betslip-title{font-weight:700;font-size:1rem;display:flex;justify-content:space-between;align-items:center}
-.betslip-empty{text-align:center;color:var(--muted);padding:32px 0;font-size:.875rem}
-.slip-leg{background:var(--bg);border-radius:8px;padding:10px;border:1px solid var(--border);position:relative}
-.slip-leg-remove{position:absolute;top:8px;right:8px;background:none;color:var(--muted);font-size:1rem;padding:0 4px}
-.slip-leg-remove:hover{color:var(--danger)}
-.slip-leg-title{font-size:.8rem;font-weight:600;margin-bottom:2px}
-.slip-leg-sub{font-size:.75rem;color:var(--muted)}
-.slip-odds{float:right;font-weight:700;color:var(--accent);font-size:.95rem}
-.stake-row{display:flex;flex-direction:column;gap:6px}
-.stake-row label{font-size:.8rem;color:var(--muted)}
-.stake-row input{background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:10px 12px;border-radius:8px;font-size:.95rem;width:100%}
-.stake-row input:focus{outline:none;border-color:var(--accent)}
-.potential-return{display:flex;justify-content:space-between;font-size:.875rem;padding:8px 12px;background:var(--bg);border-radius:8px;border:1px solid var(--border)}
-.potential-return span:last-child{color:var(--accent);font-weight:700}
-.place-btn{width:100%;padding:12px;background:var(--accent);color:#000;font-weight:700;font-size:1rem;border-radius:8px;transition:opacity .15s}
-.place-btn:hover{opacity:.9}
+/* ── QUICK FILTER TABS ── */
+.quick-tabs{background:var(--s1);padding:8px 10px;gap:6px;border-bottom:1px solid var(--b)}
+.qtab{flex-shrink:0;padding:6px 12px;border-radius:5px;font-size:.72rem;font-weight:600;color:var(--muted);background:var(--s2);border:1px solid var(--b);cursor:pointer;white-space:nowrap;transition:all .15s}
+.qtab.active,.qtab:hover{background:var(--red);color:#fff;border-color:var(--red)}
+
+/* ── COMPETITION PILLS ── */
+.comp-pills{background:var(--s1);padding:8px 10px;gap:6px;border-bottom:2px solid var(--b)}
+.cpill{flex-shrink:0;display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:20px;background:var(--s2);border:1.5px solid var(--b);cursor:pointer;white-space:nowrap;font-size:.72rem;font-weight:600;color:var(--muted);transition:all .15s}
+.cpill.active,.cpill:hover{background:var(--s3);border-color:var(--red2);color:#fff}
+.cpill .cicon{width:18px;height:18px;border-radius:50%;background:var(--b2);display:flex;align-items:center;justify-content:center;font-size:.75rem}
+
+/* ── MAIN SCROLL AREA ── */
+.main-area{overflow-y:auto;padding-bottom:calc(var(--bot-h) + 72px);background:var(--bg)}
+
+/* ── SECTION / LEAGUE HEADER ── */
+.league-header{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:var(--s1);border-top:1px solid var(--b);border-bottom:1px solid var(--b);margin-top:6px}
+.league-header:first-child{margin-top:0}
+.lh-left{display:flex;align-items:center;gap:7px;font-size:.78rem;font-weight:700;color:var(--text)}
+.lh-icon{width:20px;height:20px;border-radius:50%;background:var(--b2);display:flex;align-items:center;justify-content:center;font-size:.75rem}
+.lh-count{font-size:.68rem;color:var(--muted)}
+
+/* ── MATCH ROW ── */
+.match-row{background:var(--s1);border-bottom:1px solid var(--b);padding:0}
+.match-inner{padding:9px 12px 4px}
+.match-time-row{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.match-time{font-size:.7rem;color:var(--muted)}
+.live-tag{background:var(--live);color:#fff;font-size:.6rem;font-weight:800;padding:1px 5px;border-radius:3px;animation:pulse 1.5s infinite}
+.minute-tag{background:#e8404022;color:var(--live);font-size:.65rem;font-weight:700;padding:1px 6px;border-radius:3px}
+.match-teams-block{display:flex;flex-direction:column;gap:1px;margin-bottom:7px}
+.match-team-row{display:flex;align-items:center;gap:7px;font-size:.85rem}
+.team-name{flex:1;font-weight:600}
+.team-score{width:16px;text-align:center;font-weight:800;font-size:.85rem;color:var(--red2)}
+.match-odds-row{display:flex;align-items:center;gap:4px;padding:0 0 8px}
+.odd-cell{flex:1;display:flex;flex-direction:column;align-items:center;padding:6px 4px;background:var(--s2);border:1px solid var(--b);border-radius:5px;cursor:pointer;transition:all .15s;min-width:0}
+.odd-cell:hover,.odd-cell.sel{background:rgba(155,26,47,.25);border-color:var(--red2)}
+.odd-cell.sel .odd-val{color:var(--red2)}
+.odd-label{font-size:.6rem;color:var(--muted);margin-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;text-align:center}
+.odd-val{font-size:.82rem;font-weight:800;color:var(--green2)}
+.odd-cell.sel .odd-label{color:var(--red)}
+.odd-cell.suspended{opacity:.35;pointer-events:none}
+.more-mkts{flex-shrink:0;padding:6px 7px;background:var(--s2);border:1px solid var(--b);border-radius:5px;font-size:.65rem;color:var(--muted);cursor:pointer;white-space:nowrap;text-align:center}
+.more-mkts:hover{border-color:var(--red2);color:var(--text)}
+
+/* ── BETSLIP FAB ── */
+.betslip-fab{position:fixed;bottom:calc(var(--bot-h) + 10px);right:14px;z-index:70;background:var(--red2);color:#fff;border-radius:28px;padding:8px 14px;font-size:.78rem;font-weight:800;display:flex;align-items:center;gap:7px;box-shadow:0 4px 20px rgba(192,38,61,.5);transition:transform .15s}
+.betslip-fab:hover{transform:scale(1.05)}
+.fab-count{background:#fff;color:var(--red);border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:.68rem;font-weight:900}
+
+/* ── BETSLIP DRAWER ── */
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:90;opacity:0;pointer-events:none;transition:opacity .25s}
+.drawer-overlay.open{opacity:1;pointer-events:all}
+.betslip-drawer{position:fixed;bottom:0;left:50%;transform:translateX(-50%) translateY(100%);width:100%;max-width:480px;z-index:91;background:var(--s1);border-radius:16px 16px 0 0;border-top:1px solid var(--b);transition:transform .3s cubic-bezier(.32,.72,0,1);max-height:85vh;display:flex;flex-direction:column}
+.betslip-drawer.open{transform:translateX(-50%) translateY(0)}
+.drawer-handle{padding:10px;display:flex;justify-content:center;cursor:pointer;flex-shrink:0}
+.drawer-handle::before{content:'';width:36px;height:4px;background:var(--b2);border-radius:2px}
+.drawer-head{padding:0 14px 10px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;border-bottom:1px solid var(--b)}
+.drawer-head h3{font-size:.95rem;font-weight:800}
+.drawer-body{overflow-y:auto;padding:12px;flex:1}
+.slip-leg{background:var(--bg);border-radius:7px;padding:9px 10px;border:1px solid var(--b);margin-bottom:8px;position:relative}
+.slip-remove{position:absolute;top:7px;right:9px;background:none;color:var(--muted);font-size:1rem;line-height:1}
+.slip-remove:hover{color:var(--red3)}
+.slip-sel{font-size:.82rem;font-weight:700;padding-right:20px}
+.slip-meta{font-size:.7rem;color:var(--muted);margin-top:2px}
+.slip-o{font-size:.9rem;font-weight:800;color:var(--red2);float:right;margin-top:-20px}
+.drawer-foot{padding:12px;border-top:1px solid var(--b);flex-shrink:0}
+.stake-label{font-size:.75rem;color:var(--muted);margin-bottom:5px}
+.stake-input{background:var(--s2);border:1px solid var(--b);color:var(--text);padding:10px 12px;border-radius:8px;font-size:.95rem;width:100%;margin-bottom:8px}
+.stake-input:focus{outline:none;border-color:var(--red2)}
+.payout-row{display:flex;justify-content:space-between;font-size:.8rem;padding:7px 10px;background:var(--bg);border-radius:7px;border:1px solid var(--b);margin-bottom:10px}
+.payout-row span:last-child{color:var(--green2);font-weight:800}
+.place-btn{width:100%;padding:13px;background:var(--red2);color:#fff;font-weight:800;font-size:.95rem;border-radius:9px}
+.place-btn:hover{background:var(--red)}
 .place-btn:disabled{opacity:.4;cursor:not-allowed}
+.slip-empty{text-align:center;padding:32px 0;color:var(--muted);font-size:.82rem}
 
-/* WALLET */
-.balance-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
-.balance-card{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center}
-.balance-card .label{font-size:.75rem;color:var(--muted);margin-bottom:4px}
-.balance-card .amount{font-size:1.4rem;font-weight:700;color:var(--accent)}
+/* ── BOTTOM NAV ── */
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;height:var(--bot-h);background:var(--s1);border-top:1px solid var(--b);display:flex;z-index:80}
+.bnav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;transition:color .15s;padding:4px 0;border:none;background:none;color:var(--muted2);font-size:.62rem;font-weight:600}
+.bnav-item .bicon{font-size:1.2rem;line-height:1}
+.bnav-item.active{color:var(--red2)}
+.bnav-item.active .bicon{filter:drop-shadow(0 0 4px var(--red2))}
 
-/* FORM */
-.form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
-.form-group label{font-size:.8rem;color:var(--muted)}
-.form-group input,.form-group select{background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:10px 12px;border-radius:8px;font-size:.9rem}
-.form-group input:focus,.form-group select:focus{outline:none;border-color:var(--accent)}
-.form-error{color:var(--danger);font-size:.8rem;margin-top:-8px;margin-bottom:8px}
+/* ── AUTH MODAL ── */
+.auth-overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px}
+.auth-card{background:var(--s1);border:1px solid var(--b);border-radius:14px;padding:24px;width:100%;max-width:400px}
+.auth-logo{font-size:1.6rem;font-weight:900;color:var(--red2);margin-bottom:16px;text-align:center}
+.auth-tabs{display:flex;border-bottom:1px solid var(--b);margin-bottom:16px}
+.auth-tab{flex:1;padding:8px;text-align:center;font-size:.82rem;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .15s}
+.auth-tab.active{color:var(--red2);border-bottom-color:var(--red2);font-weight:700}
+.fg{display:flex;flex-direction:column;gap:4px;margin-bottom:11px}
+.fg label{font-size:.72rem;color:var(--muted)}
+.fg input,.fg select{background:var(--s2);border:1px solid var(--b);color:var(--text);padding:9px 11px;border-radius:7px;font-size:.88rem}
+.fg input:focus,.fg select:focus{outline:none;border-color:var(--red2)}
+.form-err{color:var(--red3);font-size:.74rem;margin-bottom:8px}
+.auth-cta{width:100%;padding:11px;background:var(--red2);color:#fff;font-weight:700;font-size:.95rem;border-radius:8px;margin-top:4px}
 
-/* AUTH */
-.auth-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;display:flex;align-items:center;justify-content:center}
-.auth-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:32px;width:100%;max-width:420px}
-.auth-card h2{font-size:1.4rem;font-weight:700;margin-bottom:20px}
-.auth-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:20px}
-.auth-tab{padding:8px 16px;font-size:.875rem;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
-.auth-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
-
-/* TICKETS */
-.ticket-row{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:10px}
-.ticket-status{display:inline-block;padding:2px 10px;border-radius:20px;font-size:.72rem;font-weight:700;text-transform:uppercase}
-.status-open{background:#9b1a2f22;color:#d4657a}
-.status-won{background:#9b1a2f33;color:var(--accent2)}
-.status-lost{background:#ff4d4d22;color:var(--danger)}
-.status-void{background:#8b949e22;color:var(--muted)}
-.status-cashed_out{background:#ffc10722;color:#ffc107}
-
-/* TOAST */
-.toast-container{position:fixed;bottom:24px;right:24px;z-index:999;display:flex;flex-direction:column;gap:8px}
-.toast{background:var(--surface);border:1px solid var(--border);padding:12px 16px;border-radius:10px;font-size:.875rem;min-width:250px;animation:slideIn .2s ease}
-.toast.success{border-left:4px solid var(--accent)}
-.toast.error{border-left:4px solid var(--danger)}
-@keyframes slideIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
-
-/* SECTION HEADER */
-.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
-.section-header h2{font-size:1.1rem;font-weight:700}
-.filter-tabs{display:flex;gap:4px}
-.filter-tab{padding:5px 12px;border-radius:20px;font-size:.8rem;cursor:pointer;background:var(--surface2);color:var(--muted);border:1px solid var(--border);transition:all .15s}
-.filter-tab.active,.filter-tab:hover{background:var(--accent2);color:#fff;border-color:var(--accent2)}
-
-/* COMPETITION LABEL */
-.comp-label{font-size:.72rem;background:var(--surface);border:1px solid var(--border);padding:2px 8px;border-radius:4px;color:var(--muted);display:inline-block}
-
-/* Spinner */
-.spinner{width:20px;height:20px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .6s linear infinite;margin:20px auto}
+/* ── MISC ── */
+.toast-container{position:fixed;bottom:calc(var(--bot-h)+10px);left:50%;transform:translateX(-50%);z-index:300;display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;max-width:420px;padding:0 12px;pointer-events:none}
+.toast{background:var(--s1);border:1px solid var(--b);padding:9px 14px;border-radius:9px;font-size:.8rem;width:100%;animation:toastIn .2s ease;pointer-events:all}
+.toast.success{border-left:4px solid var(--green2)}
+.toast.error{border-left:4px solid var(--red3)}
+.toast.info{border-left:4px solid var(--gold)}
+@keyframes toastIn{from{transform:translateY(10px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+.spinner{width:22px;height:22px;border:2px solid var(--b);border-top-color:var(--red2);border-radius:50%;animation:spin .6s linear infinite;margin:28px auto}
 @keyframes spin{to{transform:rotate(360deg)}}
-
-/* KPI row */
-.kpi-row{display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap}
-.kpi{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:14px 18px;flex:1;min-width:120px}
-.kpi .kpi-label{font-size:.72rem;color:var(--muted);margin-bottom:4px}
-.kpi .kpi-val{font-size:1.3rem;font-weight:700}
+.empty-state{text-align:center;padding:40px 16px;color:var(--muted);font-size:.82rem}
+.empty-state .big{font-size:2.4rem;margin-bottom:8px}
+/* Page containers */
+.page{display:none}.page.active{display:block}
+/* TIPS */
+.tip-card{background:var(--s1);border:1px solid var(--b);border-radius:10px;padding:13px;margin:8px 10px;display:flex;flex-direction:column;gap:7px}
+.tip-card.paid-locked{border-color:#f59e0b44}
+.tip-badge{padding:2px 8px;border-radius:3px;font-size:.65rem;font-weight:800;text-transform:uppercase}
+.badge-free{background:#22c55e22;color:var(--green2)}
+.badge-paid{background:#f59e0b22;color:var(--gold)}
+.tip-match-name{font-size:.82rem;font-weight:700}
+.tip-comp{font-size:.68rem;color:var(--muted)}
+.tip-pred{font-size:.9rem;font-weight:700}
+.tip-pred.locked{color:var(--muted);font-style:italic}
+.tip-stats{display:flex;align-items:center;gap:10px;font-size:.74rem}
+.tip-odds-val{font-weight:800;color:var(--green2)}
+.tip-stars{color:var(--gold);letter-spacing:1px}
+.tip-analyst{color:var(--muted)}
+.tip-reason{font-size:.73rem;color:var(--muted);line-height:1.5;border-top:1px solid var(--b);padding-top:7px}
+.bundle-progress{background:var(--s1);border:1px solid var(--b);border-radius:10px;margin:10px;padding:12px 14px}
+.bp-title{font-size:.82rem;font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between}
+.bp-bar{background:var(--s2);border-radius:3px;height:5px;overflow:hidden;margin-bottom:5px}
+.bp-fill{background:var(--red2);height:100%;transition:width .4s}
+.bp-sub{font-size:.68rem;color:var(--muted)}
+/* WALLET/ACCOUNT */
+.bal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;padding:0 10px}
+.bal-card{background:var(--s1);border:1px solid var(--b);border-radius:9px;padding:12px;text-align:center}
+.bal-label{font-size:.68rem;color:var(--muted);margin-bottom:3px}
+.bal-val{font-size:1.2rem;font-weight:800;color:var(--red2)}
+.section-card{background:var(--s1);border:1px solid var(--b);border-radius:10px;margin:8px 10px}
+.sc-head{padding:11px 13px;border-bottom:1px solid var(--b);font-size:.82rem;font-weight:700}
+.sc-body{padding:13px}
+.tx-row{padding:10px 13px;border-bottom:1px solid var(--b);display:flex;justify-content:space-between;align-items:center;font-size:.8rem}
+.tx-row:last-child{border-bottom:none}
+.kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 10px;margin-bottom:12px}
+.kpi-card{background:var(--s1);border:1px solid var(--b);border-radius:9px;padding:11px}
+.kpi-l{font-size:.68rem;color:var(--muted);margin-bottom:3px}
+.kpi-v{font-size:1.05rem;font-weight:800}
+.ticket-card{background:var(--s1);border:1px solid var(--b);border-radius:10px;margin:8px 10px;padding:13px}
+.ts{display:inline-block;padding:2px 9px;border-radius:12px;font-size:.66rem;font-weight:700;text-transform:uppercase}
+.ts-open{background:#9b1a2f22;color:#d4657a}
+.ts-won{background:#22c55e22;color:var(--green2)}
+.ts-lost{background:#ff4d4d22;color:var(--red3)}
+.ts-void{background:rgba(139,148,158,.15);color:var(--muted)}
+.ts-cashed_out{background:#f59e0b22;color:var(--gold)}
 </style>
 </head>
 <body>
 
-<!-- AUTH MODAL -->
+<!-- AUTH -->
 <div class="auth-overlay" id="authModal">
   <div class="auth-card">
-    <h2>⚽ OddsLab</h2>
+    <div class="auth-logo">⚽ OddsLab</div>
     <div class="auth-tabs">
-      <div class="auth-tab active" onclick="switchTab('login')">Sign In</div>
-      <div class="auth-tab" onclick="switchTab('register')">Register</div>
+      <div class="auth-tab active" onclick="switchTab('login')" id="tabL">Sign In</div>
+      <div class="auth-tab" onclick="switchTab('register')" id="tabR">Register</div>
     </div>
     <div id="loginForm">
-      <div class="form-group">
-        <label>Phone Number</label>
-        <input type="text" id="loginPhone" placeholder="+255700000001"/>
-      </div>
-      <div class="form-group">
-        <label>Password</label>
-        <input type="password" id="loginPass" placeholder="••••••••"/>
-      </div>
-      <div class="form-error" id="loginError"></div>
-      <button class="btn btn-primary" style="width:100%;padding:12px;font-size:1rem" onclick="doLogin()">Sign In</button>
-      <p style="text-align:center;margin-top:12px;font-size:.8rem;color:var(--muted)">Demo: +255700000001 / Demo1234!</p>
+      <div class="fg"><label>Phone</label><input type="text" id="loginPhone" placeholder="+255700000001"/></div>
+      <div class="fg"><label>Password</label><input type="password" id="loginPass" placeholder="••••••••"/></div>
+      <div class="form-err" id="loginErr"></div>
+      <button class="auth-cta" onclick="doLogin()">Sign In</button>
+      <p style="text-align:center;margin-top:10px;font-size:.72rem;color:var(--muted)">Demo: +255700000001 / Demo1234!</p>
     </div>
-    <div id="registerForm" style="display:none">
-      <div class="form-group"><label>Phone</label><input type="text" id="regPhone" placeholder="+255700xxxxxxx"/></div>
-      <div class="form-group"><label>Email</label><input type="email" id="regEmail" placeholder="you@example.com"/></div>
-      <div class="form-group"><label>Password</label><input type="password" id="regPass" placeholder="Min 8 chars"/></div>
-      <div class="form-group"><label>Date of Birth</label><input type="date" id="regDob"/></div>
-      <div class="form-error" id="regError"></div>
-      <button class="btn btn-primary" style="width:100%;padding:12px;font-size:1rem" onclick="doRegister()">Create Account</button>
+    <div id="regForm" style="display:none">
+      <div class="fg"><label>Phone</label><input type="text" id="regPhone" placeholder="+255700xxxxxxx"/></div>
+      <div class="fg"><label>Email</label><input type="email" id="regEmail" placeholder="you@example.com"/></div>
+      <div class="fg"><label>Password</label><input type="password" id="regPass" placeholder="Min 8 chars"/></div>
+      <div class="fg"><label>Date of Birth</label><input type="date" id="regDob"/></div>
+      <div class="form-err" id="regErr"></div>
+      <button class="auth-cta" onclick="doRegister()">Create Account</button>
     </div>
   </div>
 </div>
 
-<!-- TOAST CONTAINER -->
-<div class="toast-container" id="toastContainer"></div>
+<!-- TOAST -->
+<div class="toast-container" id="toastCont"></div>
 
-<!-- NAV -->
-<nav>
-  <div class="logo">OddsLab</div>
-  <div class="nav-links">
-    <span class="active" onclick="showPage('home')">Home</span>
-    <span onclick="showPage('live')">Live</span>
-    <span onclick="showPage('tickets')">My Bets</span>
-    <span onclick="showPage('wallet')">Wallet</span>
-    <span onclick="showPage('account')">Account</span>
-  </div>
-  <div class="nav-right">
-    <div class="balance-pill" id="navBalance">TZS 0</div>
-    <button class="btn btn-secondary btn-sm" onclick="doLogout()">Sign Out</button>
-  </div>
+<!-- TOP NAV -->
+<nav class="topnav">
+  <div class="logo">OddsLab <span>BETA</span></div>
+  <div class="balance-chip" id="navBal">TZS 0</div>
+  <button class="nav-icon-btn" id="langBtn" onclick="toggleLang()">🌐 EN</button>
+  <button class="nav-icon-btn" onclick="doLogout()" style="padding:5px 8px">⏻</button>
 </nav>
 
-<!-- MAIN LAYOUT -->
-<div class="layout">
-  <!-- SIDEBAR -->
-  <div class="sidebar" id="sidebar">
-    <div class="sidebar-section">Competitions</div>
-    <div id="competitionList"></div>
-  </div>
+<!-- FEATURED CAROUSEL -->
+<div class="featured-strip">
+  <div class="hscroll" id="featuredRow"></div>
+</div>
 
-  <!-- MAIN CONTENT -->
-  <div class="main" id="mainContent">
-    <div class="spinner" id="mainSpinner"></div>
-  </div>
+<!-- SPORT BAR -->
+<div class="sport-bar">
+  <div class="hscroll" id="sportBar"></div>
+</div>
 
-  <!-- BET SLIP -->
-  <div class="betslip-panel">
-    <div class="betslip-title">
-      <span>Bet Slip <span id="slipCount" style="background:var(--accent2);color:#fff;border-radius:10px;font-size:.7rem;padding:1px 7px;margin-left:4px">0</span></span>
-      <button class="btn btn-secondary btn-sm" onclick="clearSlip()">Clear</button>
+<!-- QUICK TABS -->
+<div class="hscroll quick-tabs" id="quickTabs"></div>
+
+<!-- COMPETITION PILLS -->
+<div class="hscroll comp-pills" id="compPills"></div>
+
+<!-- MAIN SCROLL AREA -->
+<div class="main-area" id="mainArea">
+  <div class="spinner"></div>
+</div>
+
+<!-- BETSLIP FAB -->
+<div class="betslip-fab" onclick="openDrawer()" id="bsFab">
+  <span id="fabCount" class="fab-count">0</span>
+  BET SLIP
+</div>
+
+<!-- BETSLIP DRAWER -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<div class="betslip-drawer" id="bsDrawer">
+  <div class="drawer-handle" onclick="closeDrawer()"></div>
+  <div class="drawer-head">
+    <h3>Bet Slip <span id="bsCount" style="font-size:.72rem;color:var(--muted);font-weight:400"></span></h3>
+    <button class="nav-icon-btn" onclick="clearSlip()" style="font-size:.72rem">Clear</button>
+  </div>
+  <div class="drawer-body" id="bsLegs">
+    <div class="slip-empty" id="bsEmpty">🎯 Add selections to get started</div>
+  </div>
+  <div class="drawer-foot" id="bsFoot" style="display:none">
+    <div class="stake-label">Stake (TZS)</div>
+    <input class="stake-input" type="number" id="stakeInput" placeholder="e.g. 1000" min="100" oninput="updateReturn()"/>
+    <div class="payout-row">
+      <span>Potential Return</span>
+      <span id="potReturn">TZS 0</span>
     </div>
-    <div id="betSlipLegs"></div>
-    <div id="betSlipForm" style="display:none">
-      <div class="stake-row">
-        <label>Stake (TZS)</label>
-        <input type="number" id="stakeInput" placeholder="Enter stake..." min="100" oninput="updateReturn()"/>
-      </div>
-      <div class="potential-return">
-        <span>Potential Return</span>
-        <span id="potentialReturn">TZS 0</span>
-      </div>
-      <button class="place-btn" id="placeBetBtn" onclick="placeBet()">Place Bet</button>
-    </div>
-    <div class="betslip-empty" id="betSlipEmpty">
-      <div style="font-size:2rem;margin-bottom:8px">⚽</div>
-      Select odds from any match to build your bet slip
-    </div>
+    <button class="place-btn" id="placeBtn" onclick="placeBet()">Place Bet</button>
   </div>
 </div>
 
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="bnav-item active" onclick="gotoPage('home')" id="bnav-home">
+    <span class="bicon">🏠</span>Home
+  </button>
+  <button class="bnav-item" onclick="gotoPage('live')" id="bnav-live">
+    <span class="bicon">📡</span>Live
+  </button>
+  <button class="bnav-item" onclick="gotoPage('tips')" id="bnav-tips">
+    <span class="bicon">💡</span>Tips
+  </button>
+  <button class="bnav-item" onclick="gotoPage('bets')" id="bnav-bets">
+    <span class="bicon">🎟️</span>Open Bets
+  </button>
+  <button class="bnav-item" onclick="gotoPage('me')" id="bnav-me">
+    <span class="bicon">👤</span>Me
+  </button>
+</nav>
+
 <script>
-const API = '/api/v1';
-let accessToken = localStorage.getItem('access') || '';
-let refreshToken = localStorage.getItem('refresh') || '';
-let currentUser = null;
-let betSlip = []; // {selectionId, matchName, marketName, selectionName, odds}
-let currentPage = 'home';
-let activeCompetition = null;
+const API='/api/v1';
+let token=localStorage.getItem('access')||'';
+let rfToken=localStorage.getItem('refresh')||'';
+let me=null;
+let slip=[];
+let activeSport='all';
+let activeComp=null;
+let activeFilter='all';
+let currentPage='home';
+let lang=localStorage.getItem('lang')||'en';
+let allMatches=[];
+let allLeagues=[];
 
-// ---- AUTH ----
-function switchTab(tab) {
-  document.querySelectorAll('.auth-tab').forEach((t,i) => t.classList.toggle('active', (tab==='login')===!i || (tab==='register'&&i===1)));
-  document.getElementById('loginForm').style.display = tab==='login' ? '' : 'none';
-  document.getElementById('registerForm').style.display = tab==='register' ? '' : 'none';
+// ── TRANSLATIONS ──────────────────────────────────────────────────────────────
+const T={
+  en:{home:'Home',live:'Live',tips:'Tips',bets:'Open Bets',me:'Me',allSports:'All Sports',
+      today:"Today's Matches",next3h:'Next 3 Hours',tomorrow:'Tomorrow',all:'All',
+      football:'Football',basketball:'Basketball',tennis:'Tennis',hockey:'Hockey',
+      free:'FREE',paid:'PAID',locked:'🔒 Unlock',buy:'Buy',noTips:'No tips available',
+      bundleTitle:'Tip Bundle',bundleSub:'tips until next free',
+      wallet:'Wallet',account:'Account',deposit:'Deposit',withdraw:'Withdraw',
+      freeTips:'Free',paidTips:'Paid',allTips:'All'},
+  sw:{home:'Nyumbani',live:'Moja kwa Moja',tips:'Vidokezo',bets:'Beti Wazi',me:'Mimi',
+      allSports:'Michezo Yote',today:'Mechi za Leo',next3h:'Masaa 3 Ijayo',
+      tomorrow:'Kesho',all:'Zote',
+      football:'Mpira wa Miguu',basketball:'Mpira wa Kikapu',tennis:'Tenisi',hockey:'Hoki',
+      free:'BURE',paid:'MALIPO',locked:'🔒 Fungua',buy:'Nunua',noTips:'Hakuna vidokezo',
+      bundleTitle:'Mfuko wa Vidokezo',bundleSub:'vidokezo hadi bure',
+      wallet:'Mkoba',account:'Akaunti',deposit:'Weka Pesa',withdraw:'Toa Pesa',
+      freeTips:'Bure',paidTips:'Malipo',allTips:'Zote'}
+};
+const t=k=>T[lang][k]||T.en[k]||k;
+
+function toggleLang(){
+  lang=lang==='en'?'sw':'en';
+  localStorage.setItem('lang',lang);
+  document.getElementById('langBtn').textContent=`🌐 ${lang.toUpperCase()}`;
+  refreshUI();
+}
+function refreshUI(){
+  ['home','live','bets','me'].forEach(p=>{
+    const el=document.getElementById(`bnav-${p}`);
+    if(el){const ic=el.querySelector('.bicon');const txt=ic.nextSibling;if(txt)txt.nodeValue=t(p);}
+  });
+  buildQuickTabs();
+  gotoPage(currentPage);
 }
 
-async function doLogin() {
-  const phone = document.getElementById('loginPhone').value.trim();
-  const password = document.getElementById('loginPass').value;
-  try {
-    const r = await fetch(`${API}/auth/login/`, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:phone,password})});
-    const d = await r.json();
-    if (!r.ok) { document.getElementById('loginError').textContent = d.detail || 'Login failed'; return; }
-    saveTokens(d.access, d.refresh);
-    document.getElementById('authModal').style.display = 'none';
-    await init();
-  } catch(e) { document.getElementById('loginError').textContent = 'Network error'; }
+// ── AUTH ──────────────────────────────────────────────────────────────────────
+function switchTab(tab){
+  document.getElementById('tabL').classList.toggle('active',tab==='login');
+  document.getElementById('tabR').classList.toggle('active',tab==='register');
+  document.getElementById('loginForm').style.display=tab==='login'?'':'none';
+  document.getElementById('regForm').style.display=tab==='register'?'':'none';
 }
 
-async function doRegister() {
-  const body = {
-    phone: document.getElementById('regPhone').value.trim(),
-    email: document.getElementById('regEmail').value.trim(),
-    password: document.getElementById('regPass').value,
-    date_of_birth: document.getElementById('regDob').value,
-  };
-  try {
-    const r = await fetch(`${API}/auth/register/`, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-    const d = await r.json();
-    if (!r.ok) {
-      const msg = Object.values(d).flat().join(', ');
-      document.getElementById('regError').textContent = msg;
-      return;
-    }
-    saveTokens(d.access, d.refresh);
-    document.getElementById('authModal').style.display = 'none';
-    toast('Welcome to OddsLab!', 'success');
-    await init();
-  } catch(e) { document.getElementById('regError').textContent = 'Network error'; }
+async function doLogin(){
+  const phone=document.getElementById('loginPhone').value.trim();
+  const pw=document.getElementById('loginPass').value;
+  try{
+    const r=await fetch(`${API}/auth/login/`,{method:'POST',headers:jh(),body:JSON.stringify({phone,password:pw})});
+    const d=await r.json();
+    if(!r.ok){document.getElementById('loginErr').textContent=d.detail||'Failed';return;}
+    saveTok(d.access,d.refresh);
+    document.getElementById('authModal').style.display='none';
+    await boot();
+  }catch{document.getElementById('loginErr').textContent='Network error';}
 }
 
-function doLogout() {
-  localStorage.removeItem('access'); localStorage.removeItem('refresh');
-  accessToken = ''; refreshToken = '';
-  document.getElementById('authModal').style.display = 'flex';
+async function doRegister(){
+  const body={phone:document.getElementById('regPhone').value.trim(),email:document.getElementById('regEmail').value.trim(),password:document.getElementById('regPass').value,date_of_birth:document.getElementById('regDob').value};
+  try{
+    const r=await fetch(`${API}/auth/register/`,{method:'POST',headers:jh(),body:JSON.stringify(body)});
+    const d=await r.json();
+    if(!r.ok){document.getElementById('regErr').textContent=Object.values(d).flat().join(', ');return;}
+    saveTok(d.access,d.refresh);
+    document.getElementById('authModal').style.display='none';
+    toast('Welcome to OddsLab! 🎉','success');
+    await boot();
+  }catch{document.getElementById('regErr').textContent='Network error';}
 }
 
-function saveTokens(access, refresh) {
-  accessToken = access; refreshToken = refresh;
-  localStorage.setItem('access', access); localStorage.setItem('refresh', refresh);
+function doLogout(){
+  localStorage.removeItem('access');localStorage.removeItem('refresh');
+  token='';rfToken='';
+  document.getElementById('authModal').style.display='flex';
 }
 
-async function apiFetch(url, opts={}) {
-  opts.headers = {...(opts.headers||{}), 'Authorization': `Bearer ${accessToken}`, 'Content-Type':'application/json'};
-  let r = await fetch(API + url, opts);
-  if (r.status === 401 && refreshToken) {
-    const rr = await fetch(`${API}/auth/token/refresh/`, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({refresh:refreshToken})});
-    if (rr.ok) {
-      const d = await rr.json();
-      saveTokens(d.access, d.refresh || refreshToken);
-      opts.headers['Authorization'] = `Bearer ${accessToken}`;
-      r = await fetch(API + url, opts);
-    }
+function saveTok(a,r){token=a;rfToken=r;localStorage.setItem('access',a);localStorage.setItem('refresh',r);}
+function jh(extra={}){return{'Content-Type':'application/json','Accept-Language':lang,...extra};}
+
+async function apiFetch(url,opts={}){
+  opts.headers={...jh(),'Authorization':`Bearer ${token}`,...(opts.headers||{})};
+  let r=await fetch(API+url,opts);
+  if(r.status===401&&rfToken){
+    const rr=await fetch(`${API}/auth/token/refresh/`,{method:'POST',headers:jh(),body:JSON.stringify({refresh:rfToken})});
+    if(rr.ok){const d=await rr.json();saveTok(d.access,d.refresh||rfToken);opts.headers['Authorization']=`Bearer ${token}`;r=await fetch(API+url,opts);}
   }
   return r;
 }
 
-// ---- INIT ----
-async function init() {
-  const meR = await apiFetch('/auth/me/');
-  if (!meR.ok) { document.getElementById('authModal').style.display = 'flex'; return; }
-  currentUser = await meR.json();
-  document.getElementById('authModal').style.display = 'none';
-  await loadBalance();
-  await loadCompetitions();
-  showPage('home');
-  setInterval(loadBalance, 30000);
+// ── BOOT ──────────────────────────────────────────────────────────────────────
+async function boot(){
+  const r=await apiFetch('/auth/me/');
+  if(!r.ok){document.getElementById('authModal').style.display='flex';return;}
+  me=await r.json();
+  document.getElementById('authModal').style.display='none';
+  await Promise.all([loadBalance(),buildSportBar(),buildFeatured()]);
+  buildQuickTabs();
+  gotoPage('home');
+  setInterval(loadBalance,30000);
 }
 
-async function loadBalance() {
-  const r = await apiFetch('/wallet/balance/');
-  if (!r.ok) return;
-  const d = await r.json();
-  const cash = parseFloat(d.cash||0);
-  document.getElementById('navBalance').textContent = 'TZS ' + formatNum(cash);
+async function loadBalance(){
+  const r=await apiFetch('/wallet/balance/');
+  if(!r.ok)return;
+  const d=await r.json();
+  document.getElementById('navBal').textContent='TZS '+fmt(d.cash||0);
 }
 
-function formatNum(n) {
-  return new Intl.NumberFormat('en-TZ').format(Math.round(n));
+// ── SPORT BAR ────────────────────────────────────────────────────────────────
+async function buildSportBar(){
+  const r=await fetch(`${API}/sports/sports/`,{headers:jh()});
+  if(!r.ok)return;
+  const sports=await r.json();
+  const bar=document.getElementById('sportBar');
+  bar.innerHTML='';
+  const all={slug:'all',name:t('allSports'),icon:'🌐'};
+  [all,...sports].forEach(s=>{
+    const div=document.createElement('div');
+    div.className='sport-item'+(activeSport===s.slug?' active':'');
+    div.innerHTML=`<span class="sport-icon">${s.icon||'🏅'}</span><span class="sport-label">${t(s.slug)||s.name}</span>`;
+    div.onclick=()=>{
+      activeSport=s.slug;activeComp=null;
+      document.querySelectorAll('.sport-item').forEach(x=>x.classList.remove('active'));
+      div.classList.add('active');
+      buildCompPills();
+      loadAndRenderMatches();
+    };
+    bar.appendChild(div);
+  });
+  buildCompPills();
 }
 
-async function loadCompetitions() {
-  const r = await fetch(`${API}/sports/competitions/`);
-  const d = await r.json();
-  const list = document.getElementById('competitionList');
-  list.innerHTML = '';
-  (d.results||d).forEach(c => {
-    const div = document.createElement('div');
-    div.className = 'sidebar-item';
-    div.textContent = c.name;
-    div.dataset.slug = c.slug;
-    div.onclick = () => { loadMatchesByComp(c.slug, c.name); setActiveComp(div); };
-    list.appendChild(div);
+// ── QUICK TABS ────────────────────────────────────────────────────────────────
+function buildQuickTabs(){
+  const filters=[
+    {k:'all',label:t('all')},
+    {k:'today',label:t('today')},
+    {k:'next3h',label:t('next3h')},
+    {k:'live',label:t('live')},
+    {k:'tomorrow',label:t('tomorrow')},
+  ];
+  const row=document.getElementById('quickTabs');
+  row.innerHTML='';
+  filters.forEach(f=>{
+    const btn=document.createElement('div');
+    btn.className='qtab'+(activeFilter===f.k?' active':'');
+    btn.textContent=f.label;
+    btn.onclick=()=>{
+      activeFilter=f.k;
+      document.querySelectorAll('.qtab').forEach(x=>x.classList.remove('active'));
+      btn.classList.add('active');
+      loadAndRenderMatches();
+    };
+    row.appendChild(btn);
   });
 }
 
-function setActiveComp(el) {
-  document.querySelectorAll('.sidebar-item').forEach(x => x.classList.remove('active'));
+// ── COMPETITION PILLS ─────────────────────────────────────────────────────────
+async function buildCompPills(){
+  let url=`${API}/sports/competitions/`;
+  if(activeSport!=='all')url+=`?sport=${activeSport}`;
+  const r=await fetch(url,{headers:jh()});
+  if(!r.ok)return;
+  const comps=await r.json();
+  allLeagues=comps;
+  const row=document.getElementById('compPills');
+  row.innerHTML='';
+  const allPill=document.createElement('div');
+  allPill.className='cpill'+(activeComp===null?' active':'');
+  allPill.innerHTML=`<span class="cicon">🏆</span>${t('all')}`;
+  allPill.onclick=()=>{activeComp=null;selectPill(allPill);loadAndRenderMatches();};
+  row.appendChild(allPill);
+  comps.forEach(c=>{
+    const pill=document.createElement('div');
+    pill.className='cpill'+(activeComp===c.slug?' active':'');
+    const country=c.league?.country?.name||c.country||'';
+    pill.innerHTML=`<span class="cicon">🏟</span>${c.name}`;
+    pill.title=country;
+    pill.onclick=()=>{activeComp=c.slug;selectPill(pill);loadAndRenderMatches();};
+    row.appendChild(pill);
+  });
+}
+
+function selectPill(el){
+  document.querySelectorAll('.cpill').forEach(x=>x.classList.remove('active'));
   el.classList.add('active');
 }
 
-// ---- PAGES ----
-function showPage(page) {
-  currentPage = page;
-  document.querySelectorAll('.nav-links span').forEach((el,i) => {
-    el.classList.toggle('active', ['home','live','tickets','wallet','account'][i] === page);
-  });
-  if (page==='home') loadMatches('all');
-  else if (page==='live') loadMatches('live');
-  else if (page==='tickets') loadTickets();
-  else if (page==='wallet') loadWallet();
-  else if (page==='account') loadAccount();
-}
-
-function showSpinner() {
-  document.getElementById('mainContent').innerHTML = '<div class="spinner"></div>';
-}
-
-// ---- MATCHES ----
-async function loadMatches(filter) {
-  showSpinner();
-  let url = '/sports/matches/?';
-  if (filter==='live') url += 'status=live';
-  else if (filter==='today') url += 'day=today';
-  else if (filter==='tomorrow') url += 'day=tomorrow';
-  const r = await fetch(API + url);
-  const d = await r.json();
-  renderMatches(d.results||d, filter);
-}
-
-async function loadMatchesByComp(slug, name) {
-  showSpinner();
-  const r = await fetch(`${API}/sports/matches/?competition=${slug}`);
-  const d = await r.json();
-  renderMatches(d.results||d, null, name);
-}
-
-function renderMatches(matches, activeFilter, title) {
-  const mc = document.getElementById('mainContent');
-  mc.innerHTML = `
-    <div class="section-header">
-      <h2>${title || 'Matches'}</h2>
-      <div class="filter-tabs">
-        <div class="filter-tab ${activeFilter==='all'?'active':''}" onclick="loadMatches('all')">All</div>
-        <div class="filter-tab ${activeFilter==='live'?'active':''}" onclick="loadMatches('live')">Live</div>
-        <div class="filter-tab ${activeFilter==='today'?'active':''}" onclick="loadMatches('today')">Today</div>
-        <div class="filter-tab ${activeFilter==='tomorrow'?'active':''}" onclick="loadMatches('tomorrow')">Tomorrow</div>
+// ── FEATURED CAROUSEL ────────────────────────────────────────────────────────
+async function buildFeatured(){
+  const r=await fetch(`${API}/odds/mixed/?count=8`,{headers:jh()});
+  if(!r.ok)return;
+  const items=await r.json();
+  const row=document.getElementById('featuredRow');
+  row.innerHTML='';
+  items.forEach(m=>{
+    const fm=m.featured_market;
+    const sels=(fm?.selections||[]).filter(s=>!s.is_suspended).slice(0,3);
+    const isLive=m.status==='live';
+    const sport=m.competition?.league?.sport;
+    const icon=sport?.icon||'⚽';
+    const kick=new Date(m.kickoff_at).toLocaleString('en-TZ',{hour:'2-digit',minute:'2-digit'});
+    const div=document.createElement('div');
+    div.className='feat-card';
+    div.innerHTML=`
+      <div class="feat-thumb" style="background:linear-gradient(135deg,${sportColor(sport?.slug)},#0d0608)">
+        ${isLive?'<div class="feat-live">LIVE</div>':''}
+        <div class="feat-team-icon">${icon}</div>
+        <div class="feat-vs">VS</div>
+        <div class="feat-team-icon">${icon}</div>
       </div>
-    </div>
-    <div class="card">
-      ${matches.length===0 ? '<div style="padding:32px;text-align:center;color:var(--muted)">No matches found</div>' : matches.map(m => matchRow(m)).join('')}
-    </div>
-  `;
-}
-
-function matchRow(m) {
-  const isLive = m.status === 'live';
-  const kick = new Date(m.kickoff_at).toLocaleString('en-TZ', {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
-  const scoreStr = m.score_display ? `<div class="score">${m.score_display}</div>` : '';
-  return `
-    <div class="match-row" onclick="openMatch('${m.id}')">
-      <div class="match-meta">
-        ${isLive ? `<span class="live-badge">LIVE ${m.minute||0}'</span>` : `<span>${kick}</span>`}
-        <span class="comp-label">${m.competition.name}</span>
+      <div class="feat-info">
+        <div class="feat-teams">${m.home_team.name.split(' ').pop()}<br/>${m.away_team.name.split(' ').pop()}</div>
+        <div class="feat-meta">${isLive?`⏱ ${m.minute||0}'`:kick} · ${m.competition?.name?.split(' ').slice(0,2).join(' ')}</div>
       </div>
-      <div class="match-teams">
-        ${m.home_team.name} ${scoreStr} ${m.away_team.name}
-      </div>
-      <div class="odds-row" onclick="event.stopPropagation()">
-        <!-- Quick 1X2 from match data not loaded here; click to see markets -->
-        <div class="odd-btn" onclick="openMatch('${m.id}')"><span>Markets</span><strong>→</strong></div>
-      </div>
-    </div>
-  `;
-}
-
-async function openMatch(id) {
-  showSpinner();
-  const r = await fetch(`${API}/sports/matches/${id}/`);
-  const m = await r.json();
-  renderMatchDetail(m);
-}
-
-function renderMatchDetail(m) {
-  const isLive = m.status==='live';
-  const kick = new Date(m.kickoff_at).toLocaleString('en-TZ',{weekday:'short',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
-  const mc = document.getElementById('mainContent');
-  mc.innerHTML = `
-    <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px">
-      <button class="btn btn-secondary btn-sm" onclick="showPage('home')">← Back</button>
-      <span class="comp-label">${m.competition.name}</span>
-      ${isLive ? '<span class="live-badge">LIVE</span>' : ''}
-    </div>
-    <div class="card" style="margin-bottom:20px">
-      <div class="card-body" style="text-align:center;padding:24px">
-        <div style="color:var(--muted);font-size:.8rem;margin-bottom:8px">${kick}</div>
-        <div style="font-size:1.4rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:16px">
-          <span>${m.home_team.name}</span>
-          ${m.score_display ? `<div class="score" style="font-size:1.2rem">${m.score_display}</div>` : '<span style="color:var(--muted)">vs</span>'}
-          <span>${m.away_team.name}</span>
-        </div>
-        ${isLive ? `<div style="margin-top:8px;color:var(--live);font-weight:600">${m.minute}'</div>` : ''}
-      </div>
-    </div>
-    ${(m.markets||[]).map(mkt => renderMarket(mkt, m)).join('')}
-  `;
-}
-
-function renderMarket(mkt, match) {
-  const suspended = mkt.status !== 'open';
-  return `
-    <div class="card" style="margin-bottom:12px">
-      <div class="card-header">
-        <span style="font-weight:600;font-size:.9rem">${mkt.name}</span>
-        ${suspended ? '<span style="color:var(--danger);font-size:.75rem">SUSPENDED</span>' : ''}
-      </div>
-      <div class="card-body">
-        <div class="odds-row">
-          ${(mkt.selections||[]).map(sel => `
-            <div class="odd-btn ${sel.is_suspended||suspended?'suspended':''} ${isInSlip(sel.id)?'selected':''}"
-                 onclick="toggleSelection('${sel.id}','${escStr(match.home_team.name)} vs ${escStr(match.away_team.name)}','${escStr(mkt.name)}','${escStr(sel.name)}',${sel.odds})">
-              <span>${sel.name}</span>
-              <strong>${sel.odds}</strong>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-    </div>
-  `;
-}
-
-function escStr(s) { return String(s).replace(/'/g, "\\'"); }
-
-// ---- BET SLIP ----
-function isInSlip(selId) { return betSlip.some(x => x.selectionId===selId); }
-
-function toggleSelection(selId, matchName, marketName, selName, odds) {
-  const idx = betSlip.findIndex(x => x.selectionId===selId);
-  if (idx >= 0) { betSlip.splice(idx,1); }
-  else { betSlip.push({selectionId:selId, matchName, marketName, selectionName:selName, odds:parseFloat(odds)}); }
-  renderSlip();
-  document.querySelectorAll('.odd-btn').forEach(btn => {
-    const onclick = btn.getAttribute('onclick')||'';
-    if (onclick.includes(selId)) btn.classList.toggle('selected', isInSlip(selId));
+      ${sels.length?`<div class="feat-odds-strip">${sels.map(s=>`
+        <div class="feat-odd" onclick="event.stopPropagation();toggleSel('${s.id}','${esc(m.home_team.name)} vs ${esc(m.away_team.name)}','${esc(fm.name)}','${esc(s.name)}',${s.odds})">${s.odds}</div>
+      `).join('')}</div>`:''}
+    `;
+    div.onclick=()=>openMatch(m.id);
+    row.appendChild(div);
   });
 }
 
-function renderSlip() {
-  const count = betSlip.length;
-  document.getElementById('slipCount').textContent = count;
-  const legsEl = document.getElementById('betSlipLegs');
-  const formEl = document.getElementById('betSlipForm');
-  const emptyEl = document.getElementById('betSlipEmpty');
+function sportColor(slug){
+  return {football:'#1a4530',basketball:'#4a2800',tennis:'#1a3040',hockey:'#001a40'}[slug]||'#2a1020';
+}
 
-  if (count === 0) {
-    legsEl.innerHTML = '';
-    formEl.style.display = 'none';
-    emptyEl.style.display = '';
+// ── LOAD & RENDER MATCHES ─────────────────────────────────────────────────────
+async function loadAndRenderMatches(){
+  document.getElementById('mainArea').innerHTML='<div class="spinner"></div>';
+  let url=`${API}/sports/matches/?`;
+  if(activeFilter==='live'||currentPage==='live')url+='status=live&';
+  else if(activeFilter==='today')url+='day=today&';
+  else if(activeFilter==='tomorrow')url+='day=tomorrow&';
+  else if(activeFilter==='next3h'){
+    // filter client-side to next 3 hours
+  }
+  if(activeSport!=='all')url+=`sport=${activeSport}&`;
+  if(activeComp)url+=`competition=${activeComp}&`;
+  const r=await fetch(url,{headers:jh()});
+  if(!r.ok){document.getElementById('mainArea').innerHTML='<div class="empty-state"><div class="big">⚠️</div>Failed to load</div>';return;}
+  const d=await r.json();
+  allMatches=d.results||d;
+  let matches=allMatches;
+  if(activeFilter==='next3h'){
+    const cutoff=new Date(Date.now()+3*3600*1000);
+    matches=matches.filter(m=>m.status==='scheduled'&&new Date(m.kickoff_at)<=cutoff);
+  }
+  renderGroupedMatches(matches);
+}
+
+function renderGroupedMatches(matches){
+  const area=document.getElementById('mainArea');
+  if(!matches.length){
+    area.innerHTML='<div class="empty-state"><div class="big">📭</div>No matches found</div>';
     return;
   }
-  emptyEl.style.display = 'none';
-  formEl.style.display = '';
+  // Group by competition
+  const groups={};
+  matches.forEach(m=>{
+    const key=m.competition.id;
+    if(!groups[key])groups[key]={comp:m.competition,matches:[]};
+    groups[key].matches.push(m);
+  });
+  let html='';
+  Object.values(groups).forEach(g=>{
+    const country=g.comp.league?.country?.name||g.comp.country||'';
+    const sport=g.comp.league?.sport?.icon||'⚽';
+    html+=`<div class="league-header">
+      <div class="lh-left">
+        <div class="lh-icon">${sport}</div>
+        <span>${country?country+' — ':''}${g.comp.name}</span>
+      </div>
+      <span class="lh-count">${g.matches.length}</span>
+    </div>`;
+    g.matches.forEach(m=>{html+=buildMatchRow(m);});
+  });
+  area.innerHTML=html;
+}
 
-  legsEl.innerHTML = betSlip.map((leg,i) => `
-    <div class="slip-leg" style="margin-bottom:8px">
-      <button class="slip-leg-remove" onclick="removeLeg(${i})">×</button>
-      <div class="slip-odds">${leg.odds.toFixed(2)}</div>
-      <div class="slip-leg-title">${leg.selectionName}</div>
-      <div class="slip-leg-sub">${leg.marketName} · ${leg.matchName}</div>
+function buildMatchRow(m){
+  const isLive=m.status==='live';
+  const kick=new Date(m.kickoff_at).toLocaleString('en-TZ',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
+  const pm=m.primary_market;
+  const sels=pm?(pm.selections||[]).filter(s=>!s.is_suspended):[];
+  const extra=m.market_count>1?m.market_count-1:0;
+  return`<div class="match-row">
+    <div class="match-inner">
+      <div class="match-time-row">
+        ${isLive?`<span class="live-tag">LIVE</span><span class="minute-tag">${m.minute||0}'</span>`:`<span class="match-time">${kick}</span>`}
+      </div>
+      <div class="match-teams-block">
+        <div class="match-team-row">
+          <span class="team-name">${m.home_team.name}</span>
+          ${isLive?`<span class="team-score">${m.score_home??''}</span>`:''}
+        </div>
+        <div class="match-team-row">
+          <span class="team-name">${m.away_team.name}</span>
+          ${isLive?`<span class="team-score">${m.score_away??''}</span>`:''}
+        </div>
+      </div>
     </div>
-  `).join('');
+    <div class="match-odds-row" style="padding:0 10px 9px">
+      ${sels.length?sels.slice(0,3).map(s=>`
+        <div class="odd-cell ${isInSlip(s.id)?'sel':''}" onclick="toggleSel('${s.id}','${esc(m.home_team.name)} vs ${esc(m.away_team.name)}','${esc(pm.name)}','${esc(s.name)}',${s.odds})">
+          <span class="odd-label">${s.name}</span>
+          <span class="odd-val">${s.odds}</span>
+        </div>`).join(''):`<div class="odd-cell" onclick="openMatch('${m.id}')" style="flex:3"><span class="odd-label">Tap for</span><span class="odd-val" style="color:var(--muted)">Markets</span></div>`}
+      ${extra>0?`<div class="more-mkts" onclick="openMatch('${m.id}')">+${extra}<br/>more</div>`:''}
+    </div>
+  </div>`;
+}
 
+// ── MATCH DETAIL ──────────────────────────────────────────────────────────────
+async function openMatch(id){
+  document.getElementById('mainArea').innerHTML='<div class="spinner"></div>';
+  const r=await fetch(`${API}/sports/matches/${id}/`,{headers:jh()});
+  const m=await r.json();
+  const isLive=m.status==='live';
+  const kick=new Date(m.kickoff_at).toLocaleString('en-TZ',{weekday:'short',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
+  const sport=m.competition?.league?.sport?.icon||'⚽';
+  const country=m.competition?.league?.country?.name||m.competition?.country||'';
+  document.getElementById('mainArea').innerHTML=`
+    <div style="padding:10px 12px;display:flex;align-items:center;gap:8px;background:var(--s1);border-bottom:1px solid var(--b)">
+      <button onclick="loadAndRenderMatches()" style="background:var(--s2);border:1px solid var(--b);color:var(--text);padding:5px 11px;border-radius:6px;font-size:.8rem">← Back</button>
+      <span style="font-size:.72rem;color:var(--muted)">${sport} ${country} · ${m.competition.name}</span>
+      ${isLive?'<span class="live-tag">LIVE</span>':''}
+    </div>
+    <div style="text-align:center;padding:20px 12px;background:linear-gradient(180deg,var(--s2),var(--bg));border-bottom:1px solid var(--b)">
+      <div style="font-size:.72rem;color:var(--muted);margin-bottom:8px">${kick}</div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:16px">
+        <div style="font-size:1rem;font-weight:800;text-align:right;flex:1">${m.home_team.name}</div>
+        <div style="background:var(--s1);border:1px solid var(--b);border-radius:8px;padding:6px 16px;font-size:1.3rem;font-weight:900;color:var(--red2);min-width:70px;text-align:center">
+          ${m.score_display||'vs'}
+        </div>
+        <div style="font-size:1rem;font-weight:800;text-align:left;flex:1">${m.away_team.name}</div>
+      </div>
+      ${isLive?`<div style="margin-top:8px;color:var(--live);font-weight:700;font-size:.82rem">⏱ ${m.minute}'</div>`:''}
+    </div>
+    ${(m.markets||[]).map(mkt=>renderMktBlock(mkt,m)).join('')}
+  `;
+}
+
+function renderMktBlock(mkt,match){
+  const susp=mkt.status!=='open';
+  const sels=(mkt.selections||[]);
+  return`<div style="margin:6px 10px;background:var(--s1);border:1px solid var(--b);border-radius:9px;overflow:hidden">
+    <div style="padding:8px 12px;border-bottom:1px solid var(--b);display:flex;justify-content:space-between;align-items:center">
+      <span style="font-size:.78rem;font-weight:700">${mkt.name}</span>
+      ${susp?'<span style="font-size:.66rem;color:var(--red3)">SUSPENDED</span>':''}
+    </div>
+    <div style="padding:8px;display:flex;gap:5px;flex-wrap:wrap">
+      ${sels.map(s=>`
+        <div class="odd-cell ${s.is_suspended||susp?'suspended':''} ${isInSlip(s.id)?'sel':''}"
+             style="min-width:80px;flex:1"
+             onclick="toggleSel('${s.id}','${esc(match.home_team.name)} vs ${esc(match.away_team.name)}','${esc(mkt.name)}','${esc(s.name)}',${s.odds})">
+          <span class="odd-label">${s.name}</span>
+          <span class="odd-val">${s.odds}</span>
+        </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+function esc(s){return String(s).replace(/'/g,"\\'").replace(/"/g,'&quot;');}
+
+// ── BET SLIP ──────────────────────────────────────────────────────────────────
+function isInSlip(id){return slip.some(x=>x.id===id);}
+
+function toggleSel(id,matchName,mktName,selName,odds){
+  const idx=slip.findIndex(x=>x.id===id);
+  if(idx>=0)slip.splice(idx,1);
+  else slip.push({id,matchName,mktName,selName,odds:parseFloat(odds)});
+  syncSlip();
+  document.querySelectorAll('.odd-cell').forEach(el=>{
+    const oc=el.getAttribute('onclick')||'';
+    if(oc.includes(id))el.classList.toggle('sel',isInSlip(id));
+  });
+  document.querySelectorAll('.feat-odd').forEach(el=>{
+    const oc=el.getAttribute('onclick')||'';
+    if(oc.includes(id)){el.style.background=isInSlip(id)?'rgba(192,38,61,.4)':'rgba(22,163,74,.12)';el.style.borderColor=isInSlip(id)?'var(--red2)':'rgba(22,163,74,.3)';}
+  });
+}
+
+function syncSlip(){
+  const n=slip.length;
+  document.getElementById('fabCount').textContent=n;
+  document.getElementById('bsCount').textContent=n?`(${n})`:'';
+  const legsEl=document.getElementById('bsLegs');
+  const footEl=document.getElementById('bsFoot');
+  const emptyEl=document.getElementById('bsEmpty');
+  if(!n){legsEl.innerHTML='<div class="slip-empty" id="bsEmpty">🎯 Add selections to get started</div>';footEl.style.display='none';return;}
+  emptyEl&&(emptyEl.style.display='none');
+  footEl.style.display='';
+  legsEl.innerHTML=slip.map((leg,i)=>`
+    <div class="slip-leg">
+      <button class="slip-remove" onclick="removeLeg(${i})">×</button>
+      <div class="slip-o">${leg.odds.toFixed(2)}</div>
+      <div class="slip-sel">${leg.selName}</div>
+      <div class="slip-meta">${leg.mktName} · ${leg.matchName.slice(0,30)}</div>
+    </div>`).join('');
   updateReturn();
 }
 
-function removeLeg(i) { betSlip.splice(i,1); renderSlip(); }
-function clearSlip() { betSlip=[]; renderSlip(); }
-
-function updateReturn() {
-  const stake = parseFloat(document.getElementById('stakeInput').value)||0;
-  const combinedOdds = betSlip.reduce((acc,l) => acc*l.odds, 1);
-  const ret = stake * combinedOdds;
-  document.getElementById('potentialReturn').textContent = `TZS ${formatNum(ret)}`;
+function removeLeg(i){slip.splice(i,1);syncSlip();}
+function clearSlip(){slip=[];syncSlip();}
+function updateReturn(){
+  const stake=parseFloat(document.getElementById('stakeInput').value)||0;
+  const co=slip.reduce((a,l)=>a*l.odds,1);
+  document.getElementById('potReturn').textContent=`TZS ${fmt(stake*co)}`;
 }
 
-async function placeBet() {
-  const stake = parseFloat(document.getElementById('stakeInput').value);
-  if (!stake || stake < 100) { toast('Minimum stake is TZS 100', 'error'); return; }
-  if (betSlip.length === 0) return;
-
-  document.getElementById('placeBetBtn').disabled = true;
-  document.getElementById('placeBetBtn').textContent = 'Placing...';
-
-  const body = {
-    legs: betSlip.map(l => ({selection_id: l.selectionId})),
-    stake: stake,
-    odds_acceptance: 'any',
-  };
-
-  try {
-    const r = await apiFetch('/tickets/place/', {method:'POST', body:JSON.stringify(body)});
-    const d = await r.json();
-    if (!r.ok) {
-      const msg = Array.isArray(d) ? d.join(', ') : (d.detail || d.non_field_errors || JSON.stringify(d));
-      toast(msg, 'error');
-    } else {
-      toast(`Bet placed! Ticket #${String(d.id).slice(0,8)}`, 'success');
-      clearSlip();
-      document.getElementById('stakeInput').value = '';
-      await loadBalance();
-    }
-  } catch(e) { toast('Network error', 'error'); }
-  finally {
-    document.getElementById('placeBetBtn').disabled = false;
-    document.getElementById('placeBetBtn').textContent = 'Place Bet';
-  }
+async function placeBet(){
+  const stake=parseFloat(document.getElementById('stakeInput').value);
+  if(!stake||stake<100){toast('Minimum stake TZS 100','error');return;}
+  if(!slip.length)return;
+  document.getElementById('placeBtn').disabled=true;
+  document.getElementById('placeBtn').textContent='Placing...';
+  const body={legs:slip.map(l=>({selection_id:l.id})),stake,odds_acceptance:'any'};
+  try{
+    const r=await apiFetch('/tickets/place/',{method:'POST',body:JSON.stringify(body)});
+    const d=await r.json();
+    if(!r.ok)toast(Array.isArray(d)?d.join(', '):(d.detail||JSON.stringify(d)),'error');
+    else{toast(`Bet placed! #${String(d.id).slice(0,8)}`,'success');clearSlip();closeDrawer();document.getElementById('stakeInput').value='';await loadBalance();}
+  }catch{toast('Network error','error');}
+  finally{document.getElementById('placeBtn').disabled=false;document.getElementById('placeBtn').textContent='Place Bet';}
 }
 
-// ---- TICKETS ----
-async function loadTickets() {
-  showSpinner();
-  const r = await apiFetch('/tickets/?ordering=-placed_at');
-  const d = await r.json();
-  const tickets = d.results||d;
-  const mc = document.getElementById('mainContent');
-  mc.innerHTML = `
-    <div class="section-header"><h2>My Bets</h2></div>
-    ${tickets.length===0
-      ? '<div style="text-align:center;color:var(--muted);padding:48px">No bets yet — place your first bet!</div>'
-      : tickets.map(t => ticketCard(t)).join('')
-    }
-  `;
+function openDrawer(){document.getElementById('drawerOverlay').classList.add('open');document.getElementById('bsDrawer').classList.add('open');}
+function closeDrawer(){document.getElementById('drawerOverlay').classList.remove('open');document.getElementById('bsDrawer').classList.remove('open');}
+
+// ── PAGE ROUTING ──────────────────────────────────────────────────────────────
+function gotoPage(page){
+  currentPage=page;
+  document.querySelectorAll('.bnav-item').forEach(el=>{
+    el.classList.toggle('active',el.id===`bnav-${page}`);
+  });
+  if(page==='home'){activeFilter='all';buildQuickTabs();loadAndRenderMatches();}
+  else if(page==='live'){activeFilter='live';buildQuickTabs();loadAndRenderMatches();}
+  else if(page==='tips')loadTips('all');
+  else if(page==='bets')loadBets();
+  else if(page==='me')loadMe();
 }
 
-function ticketCard(t) {
-  const statusClass = `status-${t.status}`;
-  const placed = new Date(t.placed_at).toLocaleString('en-TZ',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
-  const legs = (t.legs||[]).map(l => `
-    <div style="padding:6px 0;border-bottom:1px solid var(--border);font-size:.8rem">
-      <span style="color:var(--muted)">${l.match_name}</span><br/>
-      <span style="font-weight:600">${l.selection_name}</span> @ <span style="color:var(--accent)">${l.odds_at_placement}</span>
-      <span class="ticket-status status-${l.status}" style="float:right">${l.status}</span>
-    </div>
-  `).join('');
-  return `
-    <div class="ticket-row">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
-        <div>
-          <span class="ticket-status ${statusClass}">${t.status.replace('_',' ')}</span>
-          <span style="font-size:.75rem;color:var(--muted);margin-left:8px">${placed}</span>
-        </div>
-        <div style="text-align:right">
-          <div style="font-size:.8rem;color:var(--muted)">Stake</div>
-          <div style="font-weight:700">TZS ${formatNum(t.total_stake)}</div>
-        </div>
+// ── TIPS ──────────────────────────────────────────────────────────────────────
+async function loadTips(filter){
+  document.getElementById('mainArea').innerHTML='<div class="spinner"></div>';
+  let url=`${API}/tips/?`;
+  if(filter==='free')url+='type=free&';
+  else if(filter==='paid')url+='type=paid&';
+  if(activeSport!=='all')url+=`sport=${activeSport}`;
+  const [tR,bR]=await Promise.all([fetch(url,{headers:jh()}),apiFetch('/tips/bundle/')]);
+  const td=await tR.json();const tips=Array.isArray(td)?td:(td.results||[]);
+  let bundle=null;if(bR.ok)bundle=await bR.json();
+  const perFree=3;
+  const prog=bundle?(bundle.paid_tips_count%perFree)/perFree*100:0;
+  let html=`
+    ${bundle?`<div class="bundle-progress">
+      <div class="bp-title"><span>${t('bundleTitle')}</span>
+        ${bundle.free_tips_available>0?`<span style="color:var(--green2);font-size:.75rem">✓ ${bundle.free_tips_available} free!</span>`:''}
       </div>
-      <div style="margin-bottom:10px">${legs}</div>
-      <div style="display:flex;justify-content:space-between;font-size:.85rem">
-        <span style="color:var(--muted)">Potential Return</span>
-        <span style="color:var(--accent);font-weight:700">TZS ${formatNum(t.potential_return)}</span>
-      </div>
-      ${t.status==='open' ? `<button class="btn btn-secondary btn-sm" style="margin-top:10px;width:100%" onclick="cashout('${t.id}',${t.total_stake})">Cash Out</button>` : ''}
-    </div>
-  `;
+      <div class="bp-bar"><div class="bp-fill" style="width:${Math.min(prog,100)}%"></div></div>
+      <div class="bp-sub">${bundle.tips_until_next_free} ${t('bundleSub')} · ${bundle.paid_tips_count} bought</div>
+    </div>`:''}
+    <div style="display:flex;gap:5px;padding:8px 10px;overflow-x:auto;scrollbar-width:none">
+      <div class="qtab ${filter==='all'?'active':''}" onclick="loadTips('all')">${t('allTips')}</div>
+      <div class="qtab ${filter==='free'?'active':''}" onclick="loadTips('free')">${t('freeTips')}</div>
+      <div class="qtab ${filter==='paid'?'active':''}" onclick="loadTips('paid')">${t('paidTips')}</div>
+    </div>`;
+  if(!tips.length)html+=`<div class="empty-state"><div class="big">💡</div>${t('noTips')}</div>`;
+  else tips.forEach(tip=>{html+=buildTipCard(tip,bundle);});
+  document.getElementById('mainArea').innerHTML=html;
 }
 
-async function cashout(id, stake) {
-  if (!confirm('Cash out this bet for approximately TZS ' + formatNum(stake * 1.1) + '?')) return;
-  const r = await apiFetch(`/tickets/${id}/cashout/`, {method:'POST', body:JSON.stringify({accepted_amount: stake*1.1})});
-  if (r.ok) { toast('Cashed out successfully!', 'success'); loadTickets(); await loadBalance(); }
-  else { const d=await r.json(); toast(d.detail||'Cashout failed', 'error'); }
-}
-
-// ---- WALLET ----
-async function loadWallet() {
-  showSpinner();
-  const [balR, txR] = await Promise.all([
-    apiFetch('/wallet/balance/'),
-    apiFetch('/wallet/transactions/'),
-  ]);
-  const bal = await balR.json();
-  const tx = await txR.json();
-  const txList = tx.results||tx;
-
-  document.getElementById('mainContent').innerHTML = `
-    <div class="section-header"><h2>Wallet</h2></div>
-    <div class="balance-grid">
-      <div class="balance-card"><div class="label">Cash</div><div class="amount">TZS ${formatNum(bal.cash||0)}</div></div>
-      <div class="balance-card"><div class="label">Bonus</div><div class="amount">TZS ${formatNum(bal.bonus||0)}</div></div>
-      <div class="balance-card"><div class="label">Pending</div><div class="amount">TZS ${formatNum(bal.pending||0)}</div></div>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px">
-      <div class="card">
-        <div class="card-header"><span style="font-weight:600">Deposit</span></div>
-        <div class="card-body">
-          <div class="form-group"><label>Method</label>
-            <select id="depMethod"><option value="mpesa">M-Pesa</option><option value="airtel_money">Airtel Money</option><option value="tigo_pesa">Tigo Pesa</option><option value="card">Card</option></select>
-          </div>
-          <div class="form-group"><label>Amount (TZS)</label><input type="number" id="depAmount" placeholder="Min 500" min="500"/></div>
-          <button class="btn btn-primary" style="width:100%" onclick="doDeposit()">Deposit</button>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-header"><span style="font-weight:600">Withdraw</span></div>
-        <div class="card-body">
-          <div class="form-group"><label>Method</label>
-            <select id="wdMethod"><option value="mpesa">M-Pesa</option><option value="airtel_money">Airtel Money</option><option value="tigo_pesa">Tigo Pesa</option></select>
-          </div>
-          <div class="form-group"><label>Phone Number</label><input type="text" id="wdPhone" placeholder="+255700xxxxxxx"/></div>
-          <div class="form-group"><label>Amount (TZS)</label><input type="number" id="wdAmount" placeholder="Min 1000" min="1000"/></div>
-          <button class="btn btn-secondary" style="width:100%" onclick="doWithdraw()">Withdraw</button>
-        </div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-header"><span style="font-weight:600">Transaction History</span></div>
+function buildTipCard(tip,bundle){
+  const isFree=tip.tip_type==='free';
+  const isPurchased=tip.is_purchased;
+  const locked=!isFree&&!isPurchased;
+  const hasFree=bundle&&bundle.free_tips_available>0;
+  const m=tip.match||{};
+  const kick=m.kickoff_at?new Date(m.kickoff_at).toLocaleString('en-TZ',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+  const icon={football:'⚽',basketball:'🏀',tennis:'🎾',hockey:'🏒'}[m.sport_slug]||'🏅';
+  return`<div class="tip-card${locked?' paid-locked':''}">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
       <div>
-        ${txList.length===0
-          ? '<div style="padding:24px;text-align:center;color:var(--muted)">No transactions yet</div>'
-          : txList.map(tx => `
-            <div style="padding:12px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:.875rem">
-              <div>
-                <div style="font-weight:600">${tx.entry_type.charAt(0).toUpperCase()+tx.entry_type.slice(1)}</div>
-                <div style="color:var(--muted);font-size:.75rem">${new Date(tx.created_at).toLocaleString()}</div>
-              </div>
-              <div style="font-weight:700;color:${tx.direction==='credit'?'var(--accent)':'var(--danger)'}">
-                ${tx.direction==='credit'?'+':'-'}TZS ${formatNum(tx.amount)}
-              </div>
-            </div>
-          `).join('')
-        }
+        <div class="tip-match-name">${icon} ${m.home_team_name||'TBD'} vs ${m.away_team_name||'TBD'}</div>
+        <div class="tip-comp">${m.competition_name||''} · ${kick}</div>
+      </div>
+      <span class="tip-badge ${isFree?'badge-free':'badge-paid'}">${isFree?t('free'):t('paid')}</span>
+    </div>
+    <div class="tip-pred${locked?' locked'}">${locked?`${t('locked')} for TZS ${fmt(tip.price)}`:tip.prediction||'—'}</div>
+    <div class="tip-stats">
+      <span class="tip-odds-val">@ ${tip.odds}</span>
+      <span class="tip-stars">${tip.confidence_display||'★★★☆☆'}</span>
+      ${tip.analyst_name?`<span class="tip-analyst">${tip.analyst_name}</span>`:''}
+    </div>
+    ${!locked&&tip.reasoning?`<div class="tip-reason">${tip.reasoning}</div>`:''}
+    ${locked?`<div style="display:flex;gap:6px">
+      <button style="flex:1;padding:7px;background:var(--gold);color:#000;border-radius:7px;font-weight:700;font-size:.78rem" onclick="buyTip('${tip.id}',${tip.price},false)">
+        ${t('buy')} — TZS ${fmt(tip.price)}
+      </button>
+      ${hasFree?`<button style="padding:7px 11px;background:var(--s2);border:1px solid var(--b);color:var(--text);border-radius:7px;font-size:.78rem" onclick="buyTip('${tip.id}',0,true)">🎁 Free</button>`:''}
+    </div>`:''}
+  </div>`;
+}
+
+async function buyTip(id,price,useFree){
+  if(!useFree&&!confirm(`Purchase tip for TZS ${fmt(price)}?`))return;
+  const r=await apiFetch(`/tips/${id}/purchase/`,{method:'POST',body:JSON.stringify({use_free_tip:useFree})});
+  const d=await r.json();
+  if(r.ok){toast(d.earned_free_tip?'Tip unlocked + earned free tip! 🎉':useFree?'Free tip used!':'Tip purchased!','success');loadTips('all');}
+  else toast(d.detail||'Purchase failed','error');
+}
+
+// ── BETS ──────────────────────────────────────────────────────────────────────
+async function loadBets(){
+  document.getElementById('mainArea').innerHTML='<div class="spinner"></div>';
+  const r=await apiFetch('/tickets/?ordering=-placed_at');
+  const d=await r.json();const tickets=d.results||d;
+  let html=`<div style="padding:10px 10px 4px;font-size:.86rem;font-weight:700;color:var(--muted)">MY BETS</div>`;
+  if(!tickets.length)html+='<div class="empty-state"><div class="big">🎟️</div>No bets yet</div>';
+  else tickets.forEach(t=>{html+=buildTicket(t);});
+  document.getElementById('mainArea').innerHTML=html;
+}
+
+function buildTicket(tk){
+  const placed=new Date(tk.placed_at).toLocaleString('en-TZ',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
+  const legs=(tk.legs||[]).map(l=>`
+    <div style="padding:5px 0;border-bottom:1px solid var(--b);font-size:.76rem;display:flex;justify-content:space-between">
+      <div><div style="color:var(--muted)">${l.match_name}</div><div style="font-weight:600">${l.selection_name}</div></div>
+      <div style="text-align:right"><div style="color:var(--green2);font-weight:700">@ ${l.odds_at_placement}</div><span class="ts ts-${l.status}">${l.status}</span></div>
+    </div>`).join('');
+  return`<div class="ticket-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:9px">
+      <div><span class="ts ts-${tk.status}">${tk.status.replace('_',' ')}</span><span style="font-size:.68rem;color:var(--muted);margin-left:7px">${placed}</span></div>
+      <div style="text-align:right;font-size:.8rem"><div style="color:var(--muted)">Stake</div><div style="font-weight:800">TZS ${fmt(tk.total_stake)}</div></div>
+    </div>
+    <div style="margin-bottom:9px">${legs}</div>
+    <div style="display:flex;justify-content:space-between;font-size:.8rem">
+      <span style="color:var(--muted)">Potential Return</span>
+      <span style="color:var(--green2);font-weight:800">TZS ${fmt(tk.potential_return)}</span>
+    </div>
+    ${tk.status==='open'?`<button onclick="cashout('${tk.id}',${tk.total_stake})" style="margin-top:9px;width:100%;padding:7px;background:var(--s2);border:1px solid var(--b);color:var(--text);border-radius:7px;font-size:.8rem">Cash Out</button>`:''}
+  </div>`;
+}
+
+async function cashout(id,stake){
+  if(!confirm(`Cash out for ~TZS ${fmt(stake*1.1)}?`))return;
+  const r=await apiFetch(`/tickets/${id}/cashout/`,{method:'POST',body:JSON.stringify({accepted_amount:stake*1.1})});
+  if(r.ok){toast('Cashed out!','success');loadBets();loadBalance();}
+  else{const d=await r.json();toast(d.detail||'Failed','error');}
+}
+
+// ── ME ────────────────────────────────────────────────────────────────────────
+async function loadMe(){
+  document.getElementById('mainArea').innerHTML='<div class="spinner"></div>';
+  const [bR,tR]=await Promise.all([apiFetch('/wallet/balance/'),apiFetch('/wallet/transactions/')]);
+  const bal=await bR.json();const tx=(await tR.json());const txList=tx.results||tx;
+  const tierLabel=['Unverified','Basic KYC','Full KYC'][me?.kyc_tier||0];
+  document.getElementById('mainArea').innerHTML=`
+    <div style="padding:14px 10px 6px;font-size:.86rem;font-weight:700;color:var(--muted)">MY ACCOUNT</div>
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-l">KYC</div><div class="kpi-v" style="color:var(--red2)">${tierLabel}</div></div>
+      <div class="kpi-card"><div class="kpi-l">Status</div><div class="kpi-v">${me?.status||'active'}</div></div>
+    </div>
+    <div style="padding:0 10px 6px;font-size:.82rem;font-weight:700;color:var(--muted)">WALLET</div>
+    <div class="bal-grid">
+      <div class="bal-card"><div class="bal-label">Cash</div><div class="bal-val">TZS ${fmt(bal.cash||0)}</div></div>
+      <div class="bal-card"><div class="bal-label">Bonus</div><div class="bal-val">TZS ${fmt(bal.bonus||0)}</div></div>
+      <div class="bal-card"><div class="bal-label">Pending</div><div class="bal-val">TZS ${fmt(bal.pending||0)}</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 10px;margin-bottom:10px">
+      <div class="section-card">
+        <div class="sc-head">${t('deposit')}</div>
+        <div class="sc-body">
+          <div class="fg"><label>Method</label><select id="depM"><option value="mpesa">M-Pesa</option><option value="airtel_money">Airtel</option><option value="tigo_pesa">Tigo</option></select></div>
+          <div class="fg"><label>Amount</label><input type="number" id="depA" placeholder="Min 500" min="500"/></div>
+          <button style="width:100%;padding:8px;background:var(--red2);color:#fff;border-radius:7px;font-size:.8rem;font-weight:700" onclick="doDeposit()">${t('deposit')}</button>
+        </div>
+      </div>
+      <div class="section-card">
+        <div class="sc-head">${t('withdraw')}</div>
+        <div class="sc-body">
+          <div class="fg"><label>Method</label><select id="wdM"><option value="mpesa">M-Pesa</option><option value="airtel_money">Airtel</option></select></div>
+          <div class="fg"><label>Phone</label><input type="text" id="wdP" placeholder="+255700…"/></div>
+          <div class="fg"><label>Amount</label><input type="number" id="wdA" placeholder="Min 1000" min="1000"/></div>
+          <button style="width:100%;padding:8px;background:var(--s2);border:1px solid var(--b);color:var(--text);border-radius:7px;font-size:.8rem;font-weight:700" onclick="doWithdraw()">${t('withdraw')}</button>
+        </div>
+      </div>
+    </div>
+    <div class="section-card" style="margin:0 10px 10px">
+      <div class="sc-head">Transactions</div>
+      ${!txList.length?'<div class="empty-state" style="padding:20px">No transactions</div>':txList.map(tx=>`
+        <div class="tx-row">
+          <div><div style="font-weight:600">${tx.entry_type.charAt(0).toUpperCase()+tx.entry_type.slice(1)}</div>
+          <div style="font-size:.68rem;color:var(--muted)">${new Date(tx.created_at).toLocaleString()}</div></div>
+          <div style="font-weight:800;color:${tx.direction==='credit'?'var(--green2)':'var(--red3)'}">
+            ${tx.direction==='credit'?'+':'-'}TZS ${fmt(tx.amount)}</div>
+        </div>`).join('')}
+    </div>
+    <div class="section-card" style="margin:0 10px 16px">
+      <div class="sc-head">Responsible Gambling</div>
+      <div class="sc-body">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px">
+          <select id="rgP" style="background:var(--s2);border:1px solid var(--b);color:var(--text);padding:7px 9px;border-radius:7px;font-size:.8rem"><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select>
+          <input type="number" id="rgA" placeholder="Limit (TZS)" style="background:var(--s2);border:1px solid var(--b);color:var(--text);padding:7px 9px;border-radius:7px;font-size:.8rem"/>
+        </div>
+        <button onclick="setLimit()" style="width:100%;padding:8px;background:var(--s2);border:1px solid var(--b);color:var(--text);border-radius:7px;font-size:.8rem;margin-bottom:7px">Set Deposit Limit</button>
+        <button onclick="selfExclude()" style="width:100%;padding:8px;background:rgba(255,77,77,.15);border:1px solid var(--red3);color:var(--red3);border-radius:7px;font-size:.78rem">Self-Exclude</button>
       </div>
     </div>
   `;
 }
 
-async function doDeposit() {
-  const r = await apiFetch('/wallet/deposit/', {method:'POST', body:JSON.stringify({
-    method: document.getElementById('depMethod').value,
-    amount: document.getElementById('depAmount').value,
-  })});
-  const d = await r.json();
-  if (r.ok) { toast(`Deposit of TZS ${formatNum(d.amount)} completed!`, 'success'); loadWallet(); }
-  else { toast(d.non_field_errors?.[0]||d.detail||JSON.stringify(d), 'error'); }
+async function doDeposit(){
+  const r=await apiFetch('/wallet/deposit/',{method:'POST',body:JSON.stringify({method:document.getElementById('depM').value,amount:document.getElementById('depA').value})});
+  const d=await r.json();
+  if(r.ok){toast(`TZS ${fmt(d.amount)} deposited!`,'success');loadMe();loadBalance();}
+  else toast(d.non_field_errors?.[0]||d.detail||JSON.stringify(d),'error');
 }
 
-async function doWithdraw() {
-  const r = await apiFetch('/wallet/withdraw/', {method:'POST', body:JSON.stringify({
-    method: document.getElementById('wdMethod').value,
-    destination_number: document.getElementById('wdPhone').value,
-    amount: document.getElementById('wdAmount').value,
-  })});
-  const d = await r.json();
-  if (r.ok) { toast(`Withdrawal of TZS ${formatNum(d.amount)} processed!`, 'success'); loadWallet(); }
-  else { toast(d.non_field_errors?.[0]||d.detail||JSON.stringify(d), 'error'); }
+async function doWithdraw(){
+  const r=await apiFetch('/wallet/withdraw/',{method:'POST',body:JSON.stringify({method:document.getElementById('wdM').value,destination_number:document.getElementById('wdP').value,amount:document.getElementById('wdA').value})});
+  const d=await r.json();
+  if(r.ok){toast('Withdrawal processed!','success');loadMe();loadBalance();}
+  else toast(d.non_field_errors?.[0]||d.detail||JSON.stringify(d),'error');
 }
 
-// ---- ACCOUNT ----
-async function loadAccount() {
-  showSpinner();
-  const mc = document.getElementById('mainContent');
-  const u = currentUser;
-  const tierLabel = ['Unverified','Basic KYC','Full KYC'][u.kyc_tier];
-  mc.innerHTML = `
-    <div class="section-header"><h2>Account</h2></div>
-    <div class="kpi-row">
-      <div class="kpi"><div class="kpi-label">KYC Tier</div><div class="kpi-val" style="color:var(--accent)">${tierLabel}</div></div>
-      <div class="kpi"><div class="kpi-label">Status</div><div class="kpi-val">${u.status}</div></div>
-      <div class="kpi"><div class="kpi-label">Phone Verified</div><div class="kpi-val">${u.phone_verified?'✓':'✗'}</div></div>
-      <div class="kpi"><div class="kpi-label">Email Verified</div><div class="kpi-val">${u.email_verified?'✓':'✗'}</div></div>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
-      <div class="card">
-        <div class="card-header"><span style="font-weight:600">My Details</span></div>
-        <div class="card-body" style="font-size:.875rem">
-          <div style="margin-bottom:8px"><span style="color:var(--muted)">Phone: </span>${u.phone}</div>
-          <div style="margin-bottom:8px"><span style="color:var(--muted)">Email: </span>${u.email}</div>
-          <div style="margin-bottom:8px"><span style="color:var(--muted)">Member since: </span>${new Date(u.created_at).toLocaleDateString()}</div>
-          ${u.kyc_tier < 2 ? `<button class="btn btn-primary btn-sm" style="margin-top:8px" onclick="initiateKyc()">Complete KYC</button>` : '<div style="color:var(--accent)">✓ KYC Complete</div>'}
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-header"><span style="font-weight:600">Responsible Gambling</span></div>
-        <div class="card-body">
-          <div class="form-group">
-            <label>Set Deposit Limit</label>
-            <select id="rgPeriod"><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select>
-          </div>
-          <div class="form-group">
-            <input type="number" id="rgLimit" placeholder="Amount (TZS)" min="0"/>
-          </div>
-          <button class="btn btn-secondary" style="width:100%;margin-bottom:8px" onclick="setDepositLimit()">Set Limit</button>
-          <button class="btn btn-danger" style="width:100%;font-size:.8rem" onclick="selfExclude()">Self-Exclude</button>
-        </div>
-      </div>
-    </div>
-  `;
+async function setLimit(){
+  const r=await apiFetch('/rg/deposit-limits/',{method:'POST',body:JSON.stringify({period:document.getElementById('rgP').value,amount:document.getElementById('rgA').value})});
+  if(r.ok)toast('Deposit limit set!','success');
+  else{const d=await r.json();toast(d.detail||'Failed','error');}
 }
 
-async function initiateKyc() {
-  const r = await apiFetch('/auth/me/kyc/initiate/', {method:'POST'});
-  if (r.ok) toast('KYC case opened. You will be notified within 48h.', 'success');
-  else toast('Could not initiate KYC', 'error');
+async function selfExclude(){
+  const dur=prompt('Duration: 24h, 7d, 30d, 6m, indefinite');
+  if(!dur)return;
+  const r=await apiFetch('/rg/self-exclusion/',{method:'POST',body:JSON.stringify({duration:dur})});
+  if(r.ok){toast('Self-exclusion applied.','success');doLogout();}
+  else{const d=await r.json();toast(d.detail||'Failed','error');}
 }
 
-async function setDepositLimit() {
-  const r = await apiFetch('/rg/deposit-limits/', {method:'POST', body:JSON.stringify({
-    period: document.getElementById('rgPeriod').value,
-    amount: document.getElementById('rgLimit').value,
-  })});
-  if (r.ok) toast('Deposit limit set!', 'success');
-  else { const d=await r.json(); toast(d.detail||'Failed', 'error'); }
+// ── UTILS ─────────────────────────────────────────────────────────────────────
+function fmt(n){return new Intl.NumberFormat('en-TZ').format(Math.round(n));}
+
+function toast(msg,type='success'){
+  const el=document.createElement('div');
+  el.className=`toast ${type}`;el.textContent=msg;
+  document.getElementById('toastCont').appendChild(el);
+  setTimeout(()=>el.remove(),3500);
 }
 
-async function selfExclude() {
-  const dur = prompt('Choose duration: 24h, 7d, 30d, 6m, indefinite');
-  if (!dur) return;
-  const r = await apiFetch('/rg/self-exclusion/', {method:'POST', body:JSON.stringify({duration:dur})});
-  if (r.ok) { toast('Self-exclusion applied.', 'success'); doLogout(); }
-  else { const d=await r.json(); toast(d.detail||'Failed', 'error'); }
-}
-
-// ---- TOAST ----
-function toast(msg, type='success') {
-  const el = document.createElement('div');
-  el.className = `toast ${type}`;
-  el.textContent = msg;
-  document.getElementById('toastContainer').appendChild(el);
-  setTimeout(() => el.remove(), 3500);
-}
-
-// ---- START ----
-if (accessToken) init();
-else document.getElementById('authModal').style.display = 'flex';
+// ── START ─────────────────────────────────────────────────────────────────────
+if(token)boot();
+else document.getElementById('authModal').style.display='flex';
 </script>
 </body>
 </html>
